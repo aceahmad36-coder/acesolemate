@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ace SoleMate – Shoes</title>
+<meta name="claude:search" content="Ace SoleMate is an online shoe shop. Browse sneakers, cover shoes, loafers, slides, boots and heels, pick a size, add to cart and send your order on WhatsApp. Includes size guide, delivery and exchange info, FAQ and contact links. Warm gold-and-dark look, like a small fashion store.">
+<style>
+:root{--bg:#fafaf7;--card:#fff;--ink:#161616;--mute:#6b6b66;--line:#e6e4dc;--gold:#c8962b;--goldink:#fff;--wa:#1faa59;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111110;--card:#1b1b19;--ink:#f3f1ea;--mute:#a4a29a;--line:#2e2d29;--gold:#e0b04a;--goldink:#1a1400;--bad:#ee7a6b}}
+:root[data-theme="dark"]{--bg:#111110;--card:#1b1b19;--ink:#f3f1ea;--mute:#a4a29a;--line:#2e2d29;--gold:#e0b04a;--goldink:#1a1400;--bad:#ee7a6b}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.logo{font-weight:800;font-size:1.2rem}.logo span{color:var(--gold)}
+.hd{display:flex;gap:8px}
+.ib{position:relative;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 14px;font-size:.88rem;cursor:pointer}
+.ib i{position:absolute;top:-6px;right:-4px;background:var(--gold);color:var(--goldink);font-style:normal;font-size:.7rem;font-weight:800;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px}
+main{max-width:980px;margin:0 auto;padding:16px}
+.hero{padding:36px 18px;border-radius:18px;background:linear-gradient(135deg,#1a1a18,#3a2e12);color:#f6efe0;text-align:center}
+.hero h1{margin:0 0 6px;font-size:1.85rem}.hero p{margin:0 0 16px;color:#d9ceb2}
+.btn{display:inline-block;background:var(--gold);color:var(--goldink);border:0;padding:11px 18px;border-radius:10px;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;text-align:center}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.wa{background:var(--wa);color:#fff}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.84rem}.trust b{display:block}
+h2{margin:28px 0 12px}
+input,select,textarea{width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.tools{display:flex;gap:8px;margin-bottom:8px}.tools select{width:auto}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.chips button{flex:none;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:7px 14px;border-radius:99px;font-size:.85rem;cursor:pointer}
+.chips button.on{background:var(--gold);color:var(--goldink);border-color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.pic{height:120px;display:grid;place-items:center;font-size:3.4rem;cursor:pointer}
+.pic{height:140px;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.heart{position:absolute;top:8px;right:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;width:32px;height:32px;cursor:pointer;color:var(--ink)}
+.tg{position:absolute;top:8px;left:8px;background:var(--gold);color:var(--goldink);font-size:.68rem;font-weight:800;border-radius:99px;padding:2px 8px}
+.card .b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{margin:0;font-size:.96rem}.price{font-weight:800;color:var(--gold)}.sm{color:var(--mute);font-size:.8rem}
+.card .btn{margin-top:auto;padding:9px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.box h3{margin:0 0 6px}.box ul{margin:0;padding-left:18px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:center}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0;color:var(--mute)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.contact a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink);display:block}.contact b{display:block;color:var(--gold)}
+footer{text-align:center;color:var(--mute);font-size:.8rem;padding:26px 0 90px}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--wa);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:12px 18px;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:15}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none;align-items:flex-end;justify-content:center}.modal.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:18px;max-height:92vh;overflow:auto}
+label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 3px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}.sizes button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 12px;cursor:pointer}.sizes button.on{background:var(--gold);color:var(--goldink);border-color:var(--gold);font-weight:700}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:8px 0;font-size:.9rem}
+.li button{background:none;border:0;color:var(--bad);cursor:pointer}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Ace <span>SoleMate</span></div>
+  <div class="hd"><button class="ib" id="wbtn">♥ Saved</button><button class="ib" id="cbtn">🛒 Cart<i id="cn">0</i></button></div>
+</header>
+<main>
+  <div class="hero"><h1>Welcome to Ace SoleMate 👋</h1><p>Comfortable, stylish shoes for every step. We’re happy to help you find your perfect pair.</p><a class="btn" href="#shop">Shop shoes</a></div>
+  <div class="trust"><div><b>🚚 Delivery</b>Nationwide, fee confirmed on WhatsApp</div><div><b>💵 Pay on delivery</b>Available in selected areas</div><div><b>🔁 Easy exchange</b>Wrong size? Message us</div><div><b>💬 Quick replies</b>We answer on WhatsApp</div></div>
+
+  <h2 id="shop" style="margin-top:20px">Our shoes</h2>
+  <div class="tools"><input id="sq" type="search" placeholder="Search: sneakers, cover shoes, loafers…"><select id="so"><option value="d">Sort</option><option value="l">Price: low</option><option value="h">Price: high</option></select></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="products"></div>
+
+  <h2>Find your size</h2>
+  <div class="box"><p class="sm" style="margin-top:0">Measure your foot from heel to longest toe and match it below (approximate). Between sizes? Pick the bigger one or message us.</p>
+  <table><tr><th>EU size</th><th>38</th><th>39</th><th>40</th><th>41</th><th>42</th><th>43</th><th>44</th><th>45</th><th>46</th></tr><tr><td>Foot (cm)</td><td>24</td><td>24.6</td><td>25.3</td><td>26</td><td>26.6</td><td>27.3</td><td>28</td><td>28.6</td><td>29.3</td></tr></table></div>
+
+  <h2>Our promise to you</h2>
+  <div class="two">
+    <div class="box"><h3>We look after you</h3><ul><li>Honest photos and sizes</li><li>Friendly help before and after you buy</li><li>Your details are used only for your order</li></ul></div>
+    <div class="box"><h3>Delivery and exchange</h3><ul><li>We confirm delivery fee and time on WhatsApp</li><li>Wrong size or a problem? Tell us quickly and we’ll sort an exchange</li><li>Shoes must be unworn and in good condition</li></ul></div>
+  </div>
+
+  <h2>Questions</h2>
+  <details><summary>How do I order?</summary><p>Pick a shoe, choose your size, add to cart and tap “Send order on WhatsApp”. We reply to confirm.</p></details>
+  <details><summary>How do I pay?</summary><p>You can pay by bank transfer, or pay on delivery where available. We’ll confirm on WhatsApp.</p></details>
+  <details><summary>Can I exchange my shoes?</summary><p>Yes. If the size doesn’t fit, message us and we’ll help you exchange.</p></details>
+  <details><summary>How long does delivery take?</summary><p>It depends on your location. We tell you the time and fee when we confirm your order.</p></details>
+
+  <h2>Contact us</h2>
+  <div class="contact">
+    <a href="tel:08038918503"><b>Call / WhatsApp</b>08038918503</a>
+    <a href="https://www.snapchat.com/add/Nasir-Ahmad6" target="_blank" rel="noopener"><b>Snapchat</b>Nasir-Ahmad6</a>
+    <a href="https://www.tiktok.com/@acesolemate" target="_blank" rel="noopener"><b>TikTok</b>Ace SoleMate</a>
+  </div>
+</main>
+<footer>© Ace SoleMate · 08038918503 · Snapchat: Nasir-Ahmad6 · TikTok: Ace SoleMate<br>Thank you for shopping with us 💛</footer>
+<a class="fab" href="https://wa.me/2348038918503?text=Hello%20Ace%20SoleMate" target="_blank" rel="noopener">💬 Chat with us</a>
+
+<div class="modal" id="m"><div class="sheet" id="sheet"></div></div>
+
+<script src="shoes.js"></script>
+<script>
+var DEF=[["Classic Sneakers",25000,"👟","#e8d9b5","Sneakers","Bestseller","Light, comfortable everyday sneakers."],["Air Runner",32000,"👟","#cfe0ee","Sneakers","New","Cushioned sole for walking and running."],["Leather Loafers",38000,"👞","#e5cdb8","Loafers","","Smart slip-on loafers for work or outings."],["Comfort Slides",9500,"🩴","#d9ead3","Slides","","Easy, soft slides for home and outdoors."],["Street Boots",42000,"🥾","#d8d0e6","Boots","","Strong boots with a stylish street look."],["Classic Heels",30000,"👠","#f0cfd8","Heels","","Elegant heels for events and office."],["Black Cover Shoes",35000,"👞","#d6d6d6","Cover Shoes","Bestseller","Closed formal shoes in black."],["Brown Cover Shoes",36000,"👞","#e3d2bf","Cover Shoes","","Closed formal shoes in brown."]];
+var P=window.SHOES?window.SHOES.map(function(x){return[x.name,+x.price||0,x.emoji||"👟",x.color||"#e8d9b5",x.cat||"Shoes",x.tag||"",x.desc||"",x.img||"",!!x.sold]}):DEF;
+var SZ=[38,39,40,41,42,43,44,45,46],cat="All",cart=[],wish=[],onlyW=false,sel=null;
+try{wish=JSON.parse(localStorage.getItem("ace_wish")||"[]")}catch(e){}
+function $(i){return document.getElementById(i)}
+function naira(n){return "₦"+Number(n).toLocaleString("en-NG")}
+function sv(){try{localStorage.setItem("ace_wish",JSON.stringify(wish))}catch(e){}}
+function shop(){
+  var cats=["All"].concat(P.map(function(p){return p[4]}).filter(function(c,i,a){return a.indexOf(c)===i}));
+  $("chips").innerHTML=cats.map(function(c){return '<button class="'+(c===cat?"on":"")+'" onclick="cat=\''+c+'\';shop()">'+c+'</button>'}).join("");
+  var q=$("sq").value.toLowerCase().trim(),L=[];
+  P.forEach(function(p,i){if((cat==="All"||p[4]===cat)&&(!onlyW||wish.indexOf(i)>-1)&&(p[0]+" "+p[4]).toLowerCase().indexOf(q)>-1)L.push(i)});
+  var s=$("so").value;if(s==="l")L.sort(function(a,b){return P[a][1]-P[b][1]});if(s==="h")L.sort(function(a,b){return P[b][1]-P[a][1]});
+  $("products").innerHTML=L.map(function(i){var p=P[i];return '<div class="card"><div class="pic" style="background:'+p[3]+'" onclick="prod('+i+')">'+(p[7]?'<img src="'+p[7]+'" alt="">':p[2])+'</div>'+(p[5]?'<span class="tg">'+p[5]+'</span>':'')+'<button class="heart" onclick="fav('+i+')" aria-label="Save">'+(wish.indexOf(i)>-1?"♥":"♡")+'</button><div class="b"><h3>'+p[0]+'</h3><span class="price">'+naira(p[1])+'</span><span class="sm">'+p[4]+'</span>'+(p[8]?'<button class="btn alt" disabled>Sold out</button>':'<button class="btn" onclick="prod('+i+')">Choose size</button>')+'</div></div>'}).join("")||'<p class="sm">No shoes found. Try another word, or message us on 08038918503 and we’ll help.</p>';
+}
+function fav(i){var k=wish.indexOf(i);if(k>-1)wish.splice(k,1);else wish.push(i);sv();shop()}
+$("wbtn").onclick=function(){onlyW=!onlyW;this.style.borderColor=onlyW?"var(--gold)":"";shop();location.hash="shop"};
+$("sq").oninput=shop;$("so").onchange=shop;
+function open(h){$("sheet").innerHTML=h;$("m").classList.add("open")}
+function closeM(){$("m").classList.remove("open")}
+$("m").onclick=function(e){if(e.target===$("m"))closeM()};
+function prod(i){var p=P[i];sel={i:i,size:null,qty:1};
+  open('<div style="font-size:3rem;text-align:center;background:'+p[3]+';border-radius:12px;padding:'+(p[7]?'0;overflow:hidden':'14px')+'">'+(p[7]?'<img src="'+p[7]+'" alt="" style="width:100%;max-height:260px;object-fit:cover;display:block">':p[2])+'</div><h3 style="margin:10px 0 0">'+p[0]+'</h3><div class="price">'+naira(p[1])+'</div><p class="sm">'+p[6]+'</p><label>Choose your size (EU)</label><div class="sizes">'+SZ.map(function(s){return '<button onclick="pick('+s+',this)">'+s+'</button>'}).join("")+'</div><label>Quantity</label><input id="pq" type="number" min="1" value="1"><p id="pe" class="sm" style="color:var(--bad)"></p><div class="row"><button class="btn alt" onclick="closeM()">Close</button><button class="btn" onclick="add()">Add to cart</button></div>')}
+function pick(s,b){sel.size=s;[].forEach.call(document.querySelectorAll(".sizes button"),function(x){x.classList.remove("on")});b.classList.add("on")}
+function add(){if(!sel.size){$("pe").textContent="Please choose a size.";return}
+  var q=Math.max(1,+$("pq").value||1),f=cart.filter(function(c){return c.i===sel.i&&c.size===sel.size})[0];
+  if(f)f.qty+=q;else cart.push({i:sel.i,size:sel.size,qty:q});upd();showCart()}
+function upd(){$("cn").textContent=cart.reduce(function(a,c){return a+c.qty},0)}
+function total(){return cart.reduce(function(a,c){return a+P[c.i][1]*c.qty},0)}
+function rm(k){cart.splice(k,1);upd();showCart()}
+$("cbtn").onclick=showCart;
+function showCart(){
+  if(!cart.length){open('<h3 style="margin:0">Your cart is empty</h3><p class="sm">Pick a pair you love and add it here.</p><button class="btn" onclick="closeM()">Browse shoes</button>');return}
+  open('<h3 style="margin:0 0 6px">Your cart</h3>'+cart.map(function(c,k){return '<div class="li"><span>'+P[c.i][0]+' · size '+c.size+' × '+c.qty+'<br><b>'+naira(P[c.i][1]*c.qty)+'</b></span><button onclick="rm('+k+')">Remove</button></div>'}).join("")+'<div class="li"><b>Total</b><b>'+naira(total())+'</b></div><p class="sm">Delivery fee is confirmed on WhatsApp.</p><label>Your name</label><input id="cn1" autocomplete="name"><label>Phone number</label><input id="cp" type="tel" inputmode="tel" autocomplete="tel"><label>Delivery address</label><textarea id="ca" rows="2"></textarea><label>Payment</label><select id="cm"><option>Bank transfer</option><option>Pay on delivery (if available)</option></select><label>Note (optional)</label><input id="cx" placeholder="Colour, landmark, delivery time…"><p id="ce" class="sm" style="color:var(--bad)"></p><div class="row"><button class="btn alt" onclick="closeM()">Keep shopping</button><button class="btn wa" onclick="send()">Send order on WhatsApp</button></div>')}
+function send(){
+  var n=$("cn1").value.trim(),p=$("cp").value.trim(),a=$("ca").value.trim();
+  if(!n||!p||!a){$("ce").textContent="Please fill in your name, phone and address so we can deliver.";return}
+  var t="Hello Ace SoleMate, I’d like to order:\n"+cart.map(function(c,k){return (k+1)+". "+P[c.i][0]+" – size "+c.size+" × "+c.qty+" – "+naira(P[c.i][1]*c.qty)}).join("\n")+"\nTotal: "+naira(total())+"\n\nName: "+n+"\nPhone: "+p+"\nAddress: "+a+"\nPayment: "+$("cm").value+($("cx").value.trim()?"\nNote: "+$("cx").value.trim():"");
+  var u="https://wa.me/2348038918503?text="+encodeURIComponent(t);
+  cart=[];upd();
+  open('<h3 style="margin:0">Almost done, thank you! 💛</h3><p>Tap the button to send your order to us on WhatsApp. We’ll reply to confirm the delivery fee and time.</p><a class="btn wa" style="display:block" href="'+u+'" target="_blank" rel="noopener">Send order on WhatsApp</a><p class="sm">Prefer to call? 08038918503</p><button class="btn alt" style="width:100%" onclick="closeM()">Close</button>');
+}
+shop();
+</script>
+</body>
+</html>

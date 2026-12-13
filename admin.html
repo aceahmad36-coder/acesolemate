@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ace SoleMate – Add Shoes</title>
+<style>
+:root{--bg:#fafaf7;--card:#fff;--ink:#161616;--mute:#6b6b66;--line:#e6e4dc;--gold:#c8962b;--goldink:#fff;--ok:#1f8a4c;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111110;--card:#1b1b19;--ink:#f3f1ea;--mute:#a4a29a;--line:#2e2d29;--gold:#e0b04a;--goldink:#1a1400;--ok:#4cc27f;--bad:#ee7a6b}}
+:root[data-theme="dark"]{--bg:#111110;--card:#1b1b19;--ink:#f3f1ea;--mute:#a4a29a;--line:#2e2d29;--gold:#e0b04a;--goldink:#1a1400;--ok:#4cc27f;--bad:#ee7a6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px;font-weight:800}
+header span{color:var(--gold)}
+main{max-width:640px;margin:0 auto;padding:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.btn{background:var(--gold);color:var(--goldink);border:0;padding:11px 16px;border-radius:10px;font-weight:700;font-size:.92rem;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+input,select,textarea{width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+label{display:block;font-size:.8rem;color:var(--mute);margin:10px 0 3px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.sm{color:var(--mute);font-size:.8rem}
+.item{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.thumb{width:54px;height:54px;border-radius:10px;display:grid;place-items:center;font-size:1.6rem;overflow:hidden;flex:none}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.item .t{flex:1;min-width:0}.item b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item button{font-size:.76rem;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;margin-left:4px}
+.sold{color:var(--bad);font-weight:700}
+#prev{max-width:140px;border-radius:10px;margin-top:6px;display:none}
+.steps{margin:6px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<header>Ace <span>SoleMate</span> · Add Shoes</header>
+<main>
+  <div class="panel">
+    <b id="ft">Add a new shoe</b>
+    <label>Shoe name</label><input id="n" placeholder="e.g. Nike Air Max">
+    <div class="row"><div><label>Price (₦)</label><input id="p" type="number" inputmode="numeric"></div><div><label>Label</label><select id="tag"><option value="">None</option><option>New</option><option>Bestseller</option><option>Sale</option></select></div></div>
+    <label>Category</label><input id="c" list="cats" placeholder="Sneakers, Cover Shoes, Slides…"><datalist id="cats"></datalist>
+    <label>Short description</label><textarea id="d" rows="2"></textarea>
+    <label>Photo (best, but optional)</label><input id="f" type="file" accept="image/*"><img id="prev" alt="">
+    <label>Emoji (used when there is no photo)</label><select id="e"><option>👟</option><option>👞</option><option>🥾</option><option>👠</option><option>🩴</option></select>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="so" style="width:auto"> Sold out</label>
+    <p class="sm" id="err" style="color:var(--bad)"></p>
+    <div class="row"><button class="btn alt" id="clr">Clear</button><button class="btn" id="sv">Save shoe</button></div>
+  </div>
+
+  <div class="panel">
+    <b>Your shoes (<span id="cnt">0</span>)</b>
+    <div id="list"></div>
+  </div>
+
+  <div class="panel">
+    <b>Publish to your shop</b>
+    <p class="sm" id="chg">Nothing changed yet.</p>
+    <button class="btn" id="dl" style="width:100%">Download shoes.js</button>
+    <p class="sm" id="sz"></p>
+    <ol class="steps sm"><li>Tap <b>Download shoes.js</b>.</li><li>Open <b>github.com/aceahmad36-coder/acesolemate/upload/main</b></li><li>Choose the file. The name must be exactly <b>shoes.js</b>. Tap <b>Commit changes</b>.</li><li>Wait 2 to 10 minutes. Your shop shows the new shoes.</li></ol>
+    <button class="btn alt" id="reset" style="width:100%;margin-top:10px">Undo all changes (go back to the live list)</button>
+  </div>
+</main>
+<script src="shoes.js"></script>
+<script>
+var KEY="ace_shoes_draft",shoes=[],ed=-1,img="",dirty=false,pend=null;
+var COL=["#e8d9b5","#cfe0ee","#e5cdb8","#d9ead3","#d8d0e6","#f0cfd8","#d6d6d6","#e3d2bf"];
+function $(i){return document.getElementById(i)}
+function naira(n){return "₦"+Number(n||0).toLocaleString("en-NG")}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+try{var dr=localStorage.getItem(KEY);if(dr){shoes=JSON.parse(dr);dirty=true}}catch(e){}
+if(!shoes.length&&!dirty)shoes=(window.SHOES||[]).slice();
+function persist(){dirty=true;try{localStorage.setItem(KEY,JSON.stringify(shoes))}catch(e){$("err").textContent="Phone storage is full. Use smaller photos."}render()}
+function cats(){var c=[];shoes.forEach(function(s){if(s.cat&&c.indexOf(s.cat)<0)c.push(s.cat)});["Sneakers","Cover Shoes","Loafers","Slides","Boots","Heels"].forEach(function(x){if(c.indexOf(x)<0)c.push(x)});$("cats").innerHTML="";c.forEach(function(x){var o=document.createElement("option");o.value=x;$("cats").appendChild(o)})}
+function render(){
+  cats();$("cnt").textContent=shoes.length;var L=$("list");L.textContent="";
+  if(!shoes.length)L.appendChild(el("p","sm","No shoes yet. Add your first one above."));
+  shoes.forEach(function(s,i){
+    var r=el("div","item"),t=el("div","thumb");t.style.background=s.color||"#eee";
+    if(s.img){var im=document.createElement("img");im.src=s.img;im.alt="";t.appendChild(im)}else t.textContent=s.emoji||"👟";
+    var m=el("div","t");m.appendChild(el("b","",s.name));
+    var sub=el("span","sm",naira(s.price)+" · "+s.cat+(s.tag?" · "+s.tag:""));m.appendChild(sub);
+    if(s.sold){m.appendChild(el("span","sm sold"," · Sold out"))}
+    r.appendChild(t);r.appendChild(m);
+    var b1=el("button","","Edit");b1.onclick=function(){edit(i)};
+    var b2=el("button","",s.sold?"In stock":"Sold out");b2.onclick=function(){s.sold=!s.sold;persist()};
+    var b3=el("button","","Delete");b3.onclick=function(){if(pend===i){shoes.splice(i,1);pend=null;persist()}else{pend=i;b3.textContent="Sure?";setTimeout(function(){pend=null;b3.textContent="Delete"},3000)}};
+    r.appendChild(b1);r.appendChild(b2);r.appendChild(b3);L.appendChild(r)});
+  $("chg").textContent=dirty?"You have changes. Download shoes.js and upload it to GitHub to show them in your shop.":"Nothing changed yet.";
+  $("sz").textContent="File size: about "+Math.round(out().length/1024)+" KB";
+}
+function out(){return "var SHOES="+JSON.stringify(shoes)+";\n"}
+function clearForm(){ed=-1;img="";["n","p","c","d"].forEach(function(k){$(k).value=""});$("tag").value="";$("so").checked=false;$("e").selectedIndex=0;$("f").value="";$("prev").style.display="none";$("ft").textContent="Add a new shoe";$("err").textContent=""}
+function edit(i){var s=shoes[i];ed=i;img=s.img||"";$("n").value=s.name;$("p").value=s.price;$("c").value=s.cat;$("d").value=s.desc||"";$("tag").value=s.tag||"";$("e").value=s.emoji||"👟";$("so").checked=!!s.sold;
+  if(img){$("prev").src=img;$("prev").style.display="block"}else $("prev").style.display="none";$("ft").textContent="Edit: "+s.name;window.scrollTo(0,0)}
+$("clr").onclick=clearForm;
+$("f").onchange=function(){var f=this.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){
+  var w=600,sc=Math.min(1,w/im.width),cv=document.createElement("canvas");cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);
+  cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);img=cv.toDataURL("image/jpeg",.72);$("prev").src=img;$("prev").style.display="block"};
+  im.onerror=function(){$("err").textContent="Could not read that photo."};im.src=fr.result};fr.readAsDataURL(f)};
+$("sv").onclick=function(){
+  var n=$("n").value.trim(),p=+$("p").value,c=$("c").value.trim();
+  if(!n||!p||!c){$("err").textContent="Please fill the name, price and category.";return}
+  var o={name:n,price:p,emoji:$("e").value,color:ed>-1?shoes[ed].color:COL[shoes.length%COL.length],cat:c,tag:$("tag").value,desc:$("d").value.trim(),img:img,sold:$("so").checked};
+  if(ed>-1)shoes[ed]=o;else shoes.push(o);
+  clearForm();persist()};
+$("dl").onclick=function(){var b=new Blob([out()],{type:"text/javascript"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="shoes.js";document.body.appendChild(a);a.click();a.remove()};
+$("reset").onclick=function(){if(!confirm("Remove all your unpublished changes?"))return;try{localStorage.removeItem(KEY)}catch(e){}shoes=(window.SHOES||[]).slice();dirty=false;clearForm();render()};
+render();
+</script>
+</body>
+</html>
