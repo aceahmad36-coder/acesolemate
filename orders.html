@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ace SoleMate – Order Book</title>
+<style>
+:root{--bg:#fafaf7;--card:#fff;--ink:#161616;--mute:#6b6b66;--line:#e6e4dc;--gold:#c8962b;--goldink:#fff;--ok:#1f8a4c;--warn:#b86e00;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111110;--card:#1b1b19;--ink:#f3f1ea;--mute:#a4a29a;--line:#2e2d29;--gold:#e0b04a;--goldink:#1a1400;--ok:#4cc27f;--warn:#e8a43a;--bad:#ee7a6b}}
+:root[data-theme="dark"]{--bg:#111110;--card:#1b1b19;--ink:#f3f1ea;--mute:#a4a29a;--line:#2e2d29;--gold:#e0b04a;--goldink:#1a1400;--ok:#4cc27f;--warn:#e8a43a;--bad:#ee7a6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.logo{font-weight:800}.logo span{color:var(--gold)}
+main{max-width:760px;margin:0 auto;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+.stat b{display:block;font-size:1rem;color:var(--gold)}.sm{color:var(--mute);font-size:.78rem}
+.btn{background:var(--gold);color:var(--goldink);border:0;padding:10px 14px;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+input,select,textarea{width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+label{display:block;font-size:.8rem;color:var(--mute);margin:10px 0 3px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.bar{display:flex;gap:8px;margin-bottom:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.hide{display:none}
+.order{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.tag{font-size:.72rem;padding:2px 9px;border-radius:99px;border:1px solid currentColor;font-weight:700}
+.Pending{color:var(--warn)}.Paid{color:var(--gold)}.Delivered{color:var(--ok)}.Cancelled{color:var(--bad)}
+.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.acts select{width:auto;padding:6px 8px;font-size:.8rem}
+.acts button,.acts a{font-size:.78rem;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;text-decoration:none}
+.warn{background:var(--card);border:1px solid var(--warn);color:var(--warn);border-radius:10px;padding:10px;margin-bottom:12px;font-size:.85rem}
+.rng{display:flex;gap:6px;flex:none}.rng button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:5px 12px;font-size:.78rem;cursor:pointer}.rng button.on{background:var(--gold);color:var(--goldink);border-color:var(--gold);font-weight:700}
+#chart svg{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<header><div class="logo">Ace <span>SoleMate</span> · Order Book</div><div class="row" style="flex:none"><button class="btn" id="add">+ New</button><button class="btn alt" id="lockb">Lock</button></div></header>
+<main>
+<section id="lock">
+  <h2>Owner login</h2>
+  <p class="sm" id="lk"></p>
+  <input id="pin" type="password" inputmode="numeric" placeholder="PIN">
+  <p class="sm" id="lke" style="color:var(--bad)"></p>
+  <button class="btn" id="open" style="width:100%">Open</button>
+</section>
+
+<section id="app" class="hide">
+  <div id="remind" class="warn hide">Please download a backup now. If you clear your browser, your orders can be lost.</div>
+  <div class="stats"><div class="stat"><b id="s-all">0</b><span class="sm">Orders</span></div><div class="stat"><b id="s-tod">0</b><span class="sm">Today</span></div><div class="stat"><b id="s-pen">0</b><span class="sm">Pending</span></div><div class="stat"><b id="s-sum">₦0</b><span class="sm">Money in</span></div></div>
+
+  <div class="panel"><div class="row" style="align-items:center;justify-content:space-between"><b>How sales are going</b><div class="rng" id="rng"><button data-r="7" class="on">7 days</button><button data-r="30">30 days</button><button data-r="12">12 months</button></div></div><div id="chart"></div><p class="sm" id="csum" style="margin-bottom:0"></p></div>
+
+  <div class="panel hide" id="form">
+    <b>New order</b>
+    <label>Customer name</label><input id="f-name">
+    <div class="row"><div><label>Phone</label><input id="f-phone" type="tel" inputmode="tel"></div><div><label>Came from</label><select id="f-src"><option>WhatsApp</option><option>Snapchat</option><option>TikTok</option><option>Call</option><option>Walk-in</option></select></div></div>
+    <label>Shoe</label><input id="f-shoe" list="shoes" placeholder="e.g. Black Cover Shoes">
+    <datalist id="shoes"><option>Classic Sneakers</option><option>Air Runner</option><option>Leather Loafers</option><option>Comfort Slides</option><option>Street Boots</option><option>Classic Heels</option><option>Black Cover Shoes</option><option>Brown Cover Shoes</option></datalist>
+    <div class="row"><div><label>Size</label><input id="f-size" inputmode="numeric"></div><div><label>Qty</label><input id="f-qty" type="number" min="1" value="1"></div></div>
+    <div class="row"><div><label>Price each (₦)</label><input id="f-price" type="number" inputmode="numeric"></div><div><label>Delivery fee (₦)</label><input id="f-fee" type="number" inputmode="numeric" value="0"></div></div>
+    <label>Address</label><textarea id="f-addr" rows="2"></textarea>
+    <label>Note</label><input id="f-note">
+    <p class="sm" id="err" style="color:var(--bad)"></p>
+    <div class="row"><button class="btn alt" id="cancel">Cancel</button><button class="btn" id="save">Save order</button></div>
+  </div>
+
+  <div class="bar"><input id="q" placeholder="Search name, phone, shoe…"></div>
+  <div class="bar"><select id="flt"><option value="all">All orders</option><option>Pending</option><option>Paid</option><option>Delivered</option><option>Cancelled</option></select><button class="btn alt" id="copy">Copy list</button></div>
+  <div id="list"></div>
+
+  <div class="panel">
+    <b>Backup</b>
+    <p class="sm" id="bk">No backup yet.</p>
+    <div class="row"><button class="btn" id="down">Download backup</button><button class="btn alt" id="rest">Restore backup</button></div>
+    <input type="file" id="file" accept=".json,application/json" class="hide">
+  </div>
+</section>
+</main>
+<script>
+var KEY="ace_orders",orders=[],pend=null;
+function $(i){return document.getElementById(i)}
+function naira(n){return "₦"+Number(n||0).toLocaleString("en-NG")}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(){try{orders=JSON.parse(get(KEY)||"[]")}catch(e){orders=[]}}
+function persist(){put(KEY,JSON.stringify(orders))}
+
+function showLock(){$("lock").classList.remove("hide");$("app").classList.add("hide");$("add").classList.add("hide");$("lockb").classList.add("hide");$("lk").textContent=get("ace_pin")?"Enter your PIN to open your order book.":"First time: choose a PIN of at least 4 digits."}
+$("open").onclick=function(){var v=$("pin").value.trim(),p=get("ace_pin");
+  if(!p){if(v.length<4){$("lke").textContent="PIN must be at least 4 digits.";return}put("ace_pin",v)}
+  else if(v!==p){$("lke").textContent="Wrong PIN.";return}
+  $("pin").value="";$("lke").textContent="";$("lock").classList.add("hide");$("app").classList.remove("hide");$("add").classList.remove("hide");$("lockb").classList.remove("hide");load();render()};
+$("lockb").onclick=showLock;
+
+$("add").onclick=function(){$("form").classList.toggle("hide")};
+$("cancel").onclick=function(){$("form").classList.add("hide")};
+$("save").onclick=function(){
+  var n=$("f-name").value.trim(),s=$("f-shoe").value.trim();
+  if(!n||!s){$("err").textContent="Enter the customer name and the shoe.";return}
+  var qty=Math.max(1,+$("f-qty").value||1),price=+$("f-price").value||0,fee=+$("f-fee").value||0;
+  orders.unshift({id:"o"+Date.now(),ts:Date.now(),name:n,phone:$("f-phone").value.trim(),src:$("f-src").value,shoe:s,size:$("f-size").value.trim()||"-",qty:qty,price:price,fee:fee,total:qty*price+fee,addr:$("f-addr").value.trim()||"-",note:$("f-note").value.trim(),status:"Pending"});
+  persist();["f-name","f-phone","f-shoe","f-size","f-price","f-addr","f-note"].forEach(function(k){$(k).value=""});$("f-qty").value=1;$("f-fee").value=0;$("err").textContent="";$("form").classList.add("hide");render()};
+
+function msg(o){var m={Pending:"Hello "+o.name+", thank you for your order from Ace SoleMate! We have received your order for "+o.shoe+" (size "+o.size+", total "+naira(o.total)+"). We will confirm your delivery details shortly.",Paid:"Hello "+o.name+", we have received your payment for "+o.shoe+". Thank you! Your order is being prepared for delivery.",Delivered:"Hello "+o.name+", we hope you love your "+o.shoe+"! If anything is not right, message us and we will help. Thank you for choosing Ace SoleMate.",Cancelled:"Hello "+o.name+", your order for "+o.shoe+" has been cancelled. You are always welcome to order again. Ace SoleMate."};return m[o.status]}
+var rng=7;
+function short(n){return n>=1e6?(n/1e6).toFixed(1)+"M":n>=1000?Math.round(n/1000)+"k":""+Math.round(n)}
+function chart(){
+  var now=new Date(),B=[],i,d,mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  if(rng===12){for(i=11;i>=0;i--){d=new Date(now.getFullYear(),now.getMonth()-i,1);B.push({k:d.getFullYear()+"-"+d.getMonth(),l:mon[d.getMonth()],v:0,n:0})}}
+  else{for(i=rng-1;i>=0;i--){d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);B.push({k:d.toDateString(),l:d.getDate()+"/"+(d.getMonth()+1),v:0,n:0})}}
+  orders.forEach(function(o){if(o.status!=="Paid"&&o.status!=="Delivered")return;var t=new Date(o.ts),k=rng===12?t.getFullYear()+"-"+t.getMonth():t.toDateString();
+    for(var j=0;j<B.length;j++)if(B[j].k===k){B[j].v+=o.total||0;B[j].n++;break}});
+  var W=320,H=170,L=40,R=10,T=12,Bt=26,mx=Math.max.apply(null,B.map(function(b){return b.v}).concat([1])),
+      iw=W-L-R,ih=H-T-Bt,pts=B.map(function(b,j){return[L+(B.length>1?iw*j/(B.length-1):iw/2),T+ih-ih*b.v/mx]}),
+      step=B.length>20?5:1,g="",line=pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ");
+  [0,.5,1].forEach(function(f){var y=T+ih-ih*f;g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="'+(L-5)+'" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="var(--mute)">'+short(mx*f)+'</text>'});
+  B.forEach(function(b,j){if(j%step===0||j===B.length-1&&step===1)g+='<text x="'+pts[j][0].toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="var(--mute)">'+b.l+'</text>'});
+  g+='<polygon points="'+L+","+(T+ih)+" "+line+" "+pts[pts.length-1][0].toFixed(1)+","+(T+ih)+'" fill="var(--gold)" opacity=".15"/><polyline points="'+line+'" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(B.length<=12)pts.forEach(function(p,j){if(B[j].v>0)g+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.2" fill="var(--gold)"/>'});
+  $("chart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sales line chart">'+g+'</svg>';
+  var tot=B.reduce(function(a,b){return a+b.v},0),cnt=B.reduce(function(a,b){return a+b.n},0),best=B.reduce(function(a,b){return b.v>a.v?b:a},B[0]);
+  $("csum").textContent=tot?naira(tot)+" from "+cnt+" paid or delivered order"+(cnt===1?"":"s")+". Best "+(rng===12?"month":"day")+": "+best.l+" ("+naira(best.v)+")":"No paid or delivered sales in this period yet. Mark orders Paid or Delivered to see your line.";
+}
+[].forEach.call(document.querySelectorAll("#rng button"),function(b){b.onclick=function(){rng=+b.getAttribute("data-r");[].forEach.call(document.querySelectorAll("#rng button"),function(x){x.classList.toggle("on",x===b)});chart()}});
+function render(){
+  var q=$("q").value.toLowerCase(),f=$("flt").value;
+  var L=orders.filter(function(o){return(f==="all"||o.status===f)&&((o.name||"")+(o.phone||"")+(o.shoe||"")).toLowerCase().indexOf(q)>-1});
+  $("s-all").textContent=orders.length;
+  $("s-tod").textContent=orders.filter(function(o){return new Date(o.ts).toDateString()===new Date().toDateString()}).length;
+  $("s-pen").textContent=orders.filter(function(o){return o.status==="Pending"}).length;
+  $("s-sum").textContent=naira(orders.filter(function(o){return o.status==="Paid"||o.status==="Delivered"}).reduce(function(a,o){return a+(o.total||0)},0));
+  chart();
+  var lb=+get("ace_bk")||0;
+  $("bk").textContent=lb?"Last backup: "+new Date(lb).toLocaleString("en-NG"):"No backup yet.";
+  $("remind").classList.toggle("hide",!(orders.length&&Date.now()-lb>7*864e5));
+  var box=$("list");box.textContent="";
+  if(!L.length){box.appendChild(el("p","sm","No orders here yet."));return}
+  L.forEach(function(o){
+    var c=el("div","order"),t=el("div","top");
+    t.appendChild(el("span","",o.name));t.appendChild(el("span","tag "+o.status,o.status));c.appendChild(t);
+    c.appendChild(el("div","",o.shoe+" · Size "+o.size+" · Qty "+o.qty+" · "+naira(o.total)+(o.fee?" (delivery "+naira(o.fee)+")":"")));
+    c.appendChild(el("div","sm",(o.phone||"-")+" · "+o.src+" · "+o.addr+(o.note?" · "+o.note:"")+" · "+new Date(o.ts).toLocaleString("en-NG")));
+    var a=el("div","acts"),s=document.createElement("select");
+    ["Pending","Paid","Delivered","Cancelled"].forEach(function(x){var op=el("option","",x);if(x===o.status)op.selected=true;s.appendChild(op)});
+    s.onchange=function(){o.status=s.value;persist();render()};a.appendChild(s);
+    if(o.phone){var call=el("a","","Call");call.href="tel:"+o.phone;a.appendChild(call);
+      var num=o.phone.replace(/\D/g,"");if(num.charAt(0)==="0")num="234"+num.slice(1);
+      var w=el("a","","WhatsApp ✉");w.href="https://wa.me/"+num+"?text="+encodeURIComponent(msg(o));w.target="_blank";w.rel="noopener";a.appendChild(w)}
+    var d=el("button","","Delete");
+    d.onclick=function(){if(pend===o.id){orders=orders.filter(function(x){return x.id!==o.id});persist();pend=null;render()}else{pend=o.id;d.textContent="Tap again to delete";setTimeout(function(){pend=null;d.textContent="Delete"},3000)}};
+    a.appendChild(d);c.appendChild(a);box.appendChild(c)});
+}
+$("q").oninput=render;$("flt").onchange=render;
+$("copy").onclick=function(){var b=this,t=orders.map(function(o){return new Date(o.ts).toLocaleDateString("en-NG")+" | "+o.name+" | "+o.phone+" | "+o.shoe+" size "+o.size+" x"+o.qty+" | "+naira(o.total)+" | "+o.status}).join("\n");try{navigator.clipboard.writeText(t);b.textContent="Copied ✓"}catch(e){b.textContent="Cannot copy"}setTimeout(function(){b.textContent="Copy list"},1500)};
+$("down").onclick=function(){var blob=new Blob([JSON.stringify(orders)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ace-solemate-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();put("ace_bk",Date.now());render()};
+$("rest").onclick=function(){$("file").click()};
+$("file").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;var ids={};orders.forEach(function(o){ids[o.id]=1});d.forEach(function(o){if(o&&o.id&&!ids[o.id])orders.push(o)});orders.sort(function(a,b){return b.ts-a.ts});persist();render();$("bk").textContent="Backup restored ✓"}catch(e){$("bk").textContent="That file is not a valid backup."}};r.readAsText(f)};
+showLock();
+</script>
+</body>
+</html>
