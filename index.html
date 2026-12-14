@@ -58,6 +58,8 @@ label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 3px}
 .li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:8px 0;font-size:.9rem}
 .li button{background:none;border:0;color:var(--bad);cursor:pointer}
 .hide{display:none}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px}
+.gal img{flex:none;width:100%;max-height:340px;object-fit:cover;scroll-snap-align:center;display:block}
 .ban{background:var(--gold);color:var(--goldink);font-weight:800;text-align:center;border-radius:12px;padding:10px 12px;margin-bottom:12px}
 .tg2{position:absolute;top:34px;left:8px;background:var(--bad);color:#fff;font-size:.68rem;font-weight:800;border-radius:99px;padding:2px 8px}
 .card s{color:var(--mute)}
@@ -127,7 +129,8 @@ label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 3px}
     <div class="row"><div><label>Label</label><select id="a-t"><option value="">None</option><option>New</option><option>Bestseller</option><option>Sale</option><option>Black Friday</option><option>Limited</option></select></div><div><label>Pairs sold</label><input id="a-s" type="number" min="0" inputmode="numeric" value="0"></div></div>
     <label>Category</label><input id="a-c" list="a-cats" placeholder="Sneakers, Cover Shoes…"><datalist id="a-cats"></datalist>
     <label>Description</label><textarea id="a-d" rows="2"></textarea>
-    <label>Photo</label><input id="a-f" type="file" accept="image/*"><img id="a-pv" alt="" style="display:none;max-width:140px;border-radius:10px;margin-top:6px">
+    <label>Photos (you can choose many)</label><input id="a-f" type="file" accept="image/*" multiple><img id="a-pv" alt="" style="display:none;max-width:140px;border-radius:10px;margin-top:6px">
+    <p class="sm" id="a-pc"></p>
     <label>Emoji (if no photo)</label><select id="a-e"><option>👟</option><option>👞</option><option>🥾</option><option>👠</option><option>🩴</option></select>
     <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="a-x" style="width:auto"> Sold out</label>
     <p class="sm" id="a-err" style="color:var(--bad)"></p>
@@ -143,7 +146,7 @@ label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 3px}
 <script>
 var DEFS=[["Classic Sneakers",25000,"👟","#e8d9b5","Sneakers","Bestseller","Light, comfortable everyday sneakers."],["Air Runner",32000,"👟","#cfe0ee","Sneakers","New","Cushioned sole for walking and running."],["Leather Loafers",38000,"👞","#e5cdb8","Loafers","","Smart slip-on loafers for work or outings."],["Comfort Slides",9500,"🩴","#d9ead3","Slides","","Easy, soft slides for home and outdoors."],["Street Boots",42000,"🥾","#d8d0e6","Boots","","Strong boots with a stylish street look."],["Classic Heels",30000,"👠","#f0cfd8","Heels","","Elegant heels for events and office."],["Black Cover Shoes",35000,"👞","#d6d6d6","Cover Shoes","Bestseller","Closed formal shoes in black."],["Brown Cover Shoes",36000,"👞","#e3d2bf","Cover Shoes","","Closed formal shoes in brown."]].map(function(a){return{name:a[0],price:a[1],emoji:a[2],color:a[3],cat:a[4],tag:a[5],desc:a[6],img:"",sold:false,off:0,n:0}});
 var SZ=[38,39,40,41,42,43,44,45,46],COL=["#e8d9b5","#cfe0ee","#e5cdb8","#d9ead3","#d8d0e6","#f0cfd8","#d6d6d6","#e3d2bf"];
-var cat="All",cart=[],wish=[],onlyW=false,sel=null,ed=-1,img="",pend=null,key="",dirty=false;
+var cat="All",cart=[],wish=[],onlyW=false,sel=null,ed=-1,imgs=[],pend=null,key="",dirty=false;
 var SH=window.SHOES?JSON.parse(JSON.stringify(window.SHOES)):DEFS;
 var SET=window.SETTINGS?JSON.parse(JSON.stringify(window.SETTINGS)):{banner:"",on:false,off:0};
 function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -152,6 +155,8 @@ try{wish=JSON.parse(ls("ace_wish")||"[]").filter(function(x){return typeof x==="
 function $(i){return document.getElementById(i)}
 function naira(n){return "₦"+Number(n).toLocaleString("en-NG")}
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
+function pics(s){return s.imgs&&s.imgs.length?s.imgs:(s.img?[s.img]:[])}
+function ask(i){window.open("https://wa.me/2348038918503?text="+encodeURIComponent("Hello Ace SoleMate, I’m interested in "+SH[i].name+". What is the price?"),"_blank")}
 function pct(s){return Math.min(90,Math.max(+s.off||0,+SET.off||0))}
 function fp(s){return Math.round(s.price*(100-pct(s))/100)}
 function shop(){
@@ -163,7 +168,7 @@ function shop(){
   SH.forEach(function(s,i){if((cat==="All"||s.cat===cat)&&(!onlyW||wish.indexOf(s.name)>-1)&&(s.name+" "+s.cat).toLowerCase().indexOf(q)>-1)L.push(i)});
   var o=$("so").value;if(o==="l")L.sort(function(a,b){return fp(SH[a])-fp(SH[b])});if(o==="h")L.sort(function(a,b){return fp(SH[b])-fp(SH[a])});
   $("products").innerHTML=L.map(function(i){var s=SH[i],d=pct(s);
-    return '<div class="card"><div class="pic" style="background:'+s.color+'" onclick="prod('+i+')">'+(s.img?'<img src="'+s.img+'" alt="">':s.emoji)+'</div>'+(s.tag?'<span class="tg">'+esc(s.tag)+'</span>':'')+(d?'<span class="tg2">-'+d+'%</span>':'')+'<button class="heart" onclick="fav('+i+')" aria-label="Save">'+(wish.indexOf(s.name)>-1?"♥":"♡")+'</button><div class="b"><h3>'+esc(s.name)+'</h3><span><span class="price">'+naira(fp(s))+'</span>'+(d?' <s class="sm">'+naira(s.price)+'</s>':'')+'</span><span class="sm">'+esc(s.cat)+(s.n>0?' · 🔥 '+s.n+' sold':'')+'</span>'+(s.sold?'<button class="btn alt" disabled>Sold out</button>':'<button class="btn" onclick="prod('+i+')">Choose size</button>')+'</div></div>'}).join("")||'<p class="sm">No shoes found. Try another word, or message us on 08038918503 and we’ll help.</p>';
+    return '<div class="card"><div class="pic" style="background:'+s.color+'" onclick="prod('+i+')">'+(pics(s)[0]?'<img src="'+pics(s)[0]+'" alt="" loading="lazy">':s.emoji)+'</div>'+(s.tag?'<span class="tg">'+esc(s.tag)+'</span>':'')+(d&&s.price?'<span class="tg2">-'+d+'%</span>':'')+'<button class="heart" onclick="fav('+i+')" aria-label="Save">'+(wish.indexOf(s.name)>-1?"♥":"♡")+'</button><div class="b"><h3>'+esc(s.name)+'</h3><span><span class="price">'+(s.price?naira(fp(s)):'Ask for price')+'</span>'+(d&&s.price?' <s class="sm">'+naira(s.price)+'</s>':'')+'</span><span class="sm">'+esc(s.cat)+(s.n>0?' · 🔥 '+s.n+' sold':'')+'</span>'+(s.sold?'<button class="btn alt" disabled>Sold out</button>':(s.price?'<button class="btn" onclick="prod('+i+')">Choose size</button>':'<button class="btn wa" onclick="ask('+i+')">Ask for price</button>'))+'</div></div>'}).join("")||'<p class="sm">No shoes found. Try another word, or message us on 08038918503 and we’ll help.</p>';
 }
 function fav(i){var n=SH[i].name,k=wish.indexOf(n);if(k>-1)wish.splice(k,1);else wish.push(n);lw("ace_wish",JSON.stringify(wish));shop()}
 $("wbtn").onclick=function(){onlyW=!onlyW;this.style.borderColor=onlyW?"var(--gold)":"";shop();location.hash="shop"};
@@ -171,8 +176,11 @@ $("sq").oninput=shop;$("so").onchange=shop;
 function open(h){$("sheet").innerHTML=h;$("m").classList.add("open")}
 function closeM(){$("m").classList.remove("open")}
 $("m").onclick=function(e){if(e.target===$("m"))closeM()};
-function prod(i){var s=SH[i],d=pct(s);sel={i:i,size:null};
-  open('<div style="font-size:3rem;text-align:center;background:'+s.color+';border-radius:12px;padding:'+(s.img?'0;overflow:hidden':'14px')+'">'+(s.img?'<img src="'+s.img+'" alt="" style="width:100%;max-height:260px;object-fit:cover;display:block">':s.emoji)+'</div><h3 style="margin:10px 0 0">'+esc(s.name)+'</h3><div><span class="price">'+naira(fp(s))+'</span>'+(d?' <s class="sm">'+naira(s.price)+'</s> <b style="color:var(--bad)">-'+d+'%</b>':'')+'</div><p class="sm">'+esc(s.desc)+(s.n>0?' · 🔥 '+s.n+' sold':'')+'</p><label>Choose your size (EU)</label><div class="sizes">'+SZ.map(function(z){return '<button onclick="pick('+z+',this)">'+z+'</button>'}).join("")+'</div><label>Quantity</label><input id="pq" type="number" min="1" value="1"><p id="pe" class="sm" style="color:var(--bad)"></p><div class="row"><button class="btn alt" onclick="closeM()">Close</button><button class="btn" onclick="add()">Add to cart</button></div>')}
+function prod(i){var s=SH[i],d=pct(s),P=pics(s);sel={i:i,size:null};
+  var head='<div style="font-size:3rem;text-align:center;background:'+s.color+';border-radius:12px;padding:'+(P.length?'0;overflow:hidden':'14px')+'">'+(P.length?'<div class="gal">'+P.map(function(u){return '<img src="'+u+'" alt="">'}).join("")+'</div>':s.emoji)+'</div>'+(P.length>1?'<p class="sm" style="text-align:center;margin:4px 0 0">Swipe to see all '+P.length+' photos ➜</p>':'');
+  var info='<h3 style="margin:10px 0 0">'+esc(s.name)+'</h3><div><span class="price">'+(s.price?naira(fp(s)):'Ask for price')+'</span>'+(d&&s.price?' <s class="sm">'+naira(s.price)+'</s> <b style="color:var(--bad)">-'+d+'%</b>':'')+'</div><p class="sm">'+esc(s.desc)+(s.n>0?' · 🔥 '+s.n+' sold':'')+'</p>';
+  var tail=s.price?'<label>Choose your size (EU)</label><div class="sizes">'+SZ.map(function(z){return '<button onclick="pick('+z+',this)">'+z+'</button>'}).join("")+'</div><label>Quantity</label><input id="pq" type="number" min="1" value="1"><p id="pe" class="sm" style="color:var(--bad)"></p><div class="row"><button class="btn alt" onclick="closeM()">Close</button><button class="btn" onclick="add()">Add to cart</button></div>':'<div class="row" style="margin-top:12px"><button class="btn alt" onclick="closeM()">Close</button><button class="btn wa" onclick="ask('+i+')">Ask for price</button></div>';
+  open(head+info+tail)}
 function pick(z,b){sel.size=z;[].forEach.call(document.querySelectorAll(".sizes button"),function(x){x.classList.remove("on")});b.classList.add("on")}
 function add(){if(!sel.size){$("pe").textContent="Please choose a size.";return}
   var s=SH[sel.i],q=Math.max(1,+$("pq").value||1),f=cart.filter(function(c){return c.n===s.name&&c.size===sel.size})[0];
@@ -239,25 +247,26 @@ function admRender(){
   var L=$("a-list");L.textContent="";
   SH.forEach(function(s,i){
     var r=el("div","item"),t=el("div","thumb");t.style.background=s.color;
-    if(s.img){var im=document.createElement("img");im.src=s.img;im.alt="";t.appendChild(im)}else t.textContent=s.emoji;
+    if(pics(s)[0]){var im=document.createElement("img");im.src=pics(s)[0];im.alt="";t.appendChild(im)}else t.textContent=s.emoji;
     var m=el("div","t");m.appendChild(el("b","",s.name));
-    m.appendChild(el("span","sm",naira(s.price)+" · "+s.cat+(s.tag?" · "+s.tag:"")+(s.off?" · -"+s.off+"%":"")+(s.n?" · "+s.n+" sold":"")+(s.sold?" · SOLD OUT":"")));
+    m.appendChild(el("span","sm",(s.price?naira(s.price):"No price yet")+" · "+s.cat+(s.tag?" · "+s.tag:"")+(s.off?" · -"+s.off+"%":"")+(s.n?" · "+s.n+" sold":"")+(s.sold?" · SOLD OUT":"")));
     r.appendChild(t);r.appendChild(m);
     var b1=el("button","","Edit");b1.onclick=function(){formShow(i)};
     var b2=el("button","",s.sold?"In stock":"Sold out");b2.onclick=function(){s.sold=!s.sold;dsave()};
     var b3=el("button","","Delete");b3.onclick=function(){if(pend===i){SH.splice(i,1);pend=null;dsave()}else{pend=i;b3.textContent="Sure?";setTimeout(function(){pend=null;b3.textContent="Delete"},3000)}};
     r.appendChild(b1);r.appendChild(b2);r.appendChild(b3);L.appendChild(r)});
 }
-function formClear(){ed=-1;img="";["a-n","a-p","a-c","a-d"].forEach(function(k){$(k).value=""});$("a-o").value=0;$("a-s").value=0;$("a-t").value="";$("a-x").checked=false;$("a-e").selectedIndex=0;$("a-f").value="";$("a-pv").style.display="none";$("a-err").textContent="";$("a-ft").textContent="Add a new shoe"}
+function formClear(){ed=-1;imgs=[];$("a-pc").textContent="";["a-n","a-p","a-c","a-d"].forEach(function(k){$(k).value=""});$("a-o").value=0;$("a-s").value=0;$("a-t").value="";$("a-x").checked=false;$("a-e").selectedIndex=0;$("a-f").value="";$("a-pv").style.display="none";$("a-err").textContent="";$("a-ft").textContent="Add a new shoe"}
 function formShow(i){formClear();$("a-form").classList.remove("hide");
-  if(i>-1&&i!=null){var s=SH[i];ed=i;img=s.img||"";$("a-n").value=s.name;$("a-p").value=s.price;$("a-c").value=s.cat;$("a-d").value=s.desc||"";$("a-t").value=s.tag||"";$("a-o").value=s.off||0;$("a-s").value=s.n||0;$("a-e").value=s.emoji;$("a-x").checked=!!s.sold;
-    if(img){$("a-pv").src=img;$("a-pv").style.display="block"}$("a-ft").textContent="Edit: "+s.name}
+  if(i>-1&&i!=null){var s=SH[i];ed=i;imgs=pics(s).slice();$("a-n").value=s.name;$("a-p").value=s.price;$("a-c").value=s.cat;$("a-d").value=s.desc||"";$("a-t").value=s.tag||"";$("a-o").value=s.off||0;$("a-s").value=s.n||0;$("a-e").value=s.emoji;$("a-x").checked=!!s.sold;
+    if(imgs[0]){$("a-pv").src=imgs[0];$("a-pv").style.display="block"}$("a-pc").textContent=imgs.length?imgs.length+" photo(s) saved. Tap Choose files to add more.":"";$("a-ft").textContent="Edit: "+s.name}
   $("a-form").scrollIntoView()}
-$("a-f").onchange=function(){var f=this.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var sc=Math.min(1,600/im.width),cv=document.createElement("canvas");cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);img=cv.toDataURL("image/jpeg",.72);$("a-pv").src=img;$("a-pv").style.display="block"};im.onerror=function(){$("a-err").textContent="Could not read that photo."};im.src=fr.result};fr.readAsDataURL(f)};
+$("a-f").onchange=function(){var fs=[].slice.call(this.files),inp=this;if(!fs.length)return;
+  fs.forEach(function(f){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){if(imgs.length>=8)return;var sc=Math.min(1,600/im.width),cv=document.createElement("canvas");cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);imgs.push(cv.toDataURL("image/jpeg",.72));$("a-pv").src=imgs[0];$("a-pv").style.display="block";$("a-pc").textContent=imgs.length+" photo(s) added (up to 8)."};im.onerror=function(){$("a-err").textContent="Could not read a photo."};im.src=fr.result};fr.readAsDataURL(f)});inp.value=""};
 function shoeSave(){
   var n=$("a-n").value.trim(),p=+$("a-p").value,c=$("a-c").value.trim();
-  if(!n||!p||!c){$("a-err").textContent="Please fill the name, price and category.";return}
-  var o={name:n,price:p,emoji:$("a-e").value,color:ed>-1?SH[ed].color:COL[SH.length%COL.length],cat:c,tag:$("a-t").value,desc:$("a-d").value.trim(),img:img,sold:$("a-x").checked,off:Math.min(90,Math.max(0,+$("a-o").value||0)),n:Math.max(0,+$("a-s").value||0)};
+  if(!n||!c){$("a-err").textContent="Please fill the name and category. Price is optional.";return}
+  var o={name:n,price:p,emoji:$("a-e").value,color:ed>-1?SH[ed].color:COL[SH.length%COL.length],cat:c,tag:$("a-t").value,desc:$("a-d").value.trim(),imgs:imgs.slice(),img:"",sold:$("a-x").checked,off:Math.min(90,Math.max(0,+$("a-o").value||0)),n:Math.max(0,+$("a-s").value||0)};
   if(ed>-1)SH[ed]=o;else SH.unshift(o);
   formClear();$("a-form").classList.add("hide");dsave()}
 async function pubShop(){
