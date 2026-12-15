@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ace SoleMate – Shoes</title>
-<meta name="claude:search" content="Ace SoleMate is an online shoe shop. Browse sneakers, cover shoes, loafers, slides, boots and heels, pick a size, add to cart and send your order on WhatsApp. Includes size guide, delivery and exchange info, FAQ and contact links. Warm gold-and-dark look, like a small fashion store.">
+<title>Ace Bazaar – Shop Everything</title>
+<meta name="claude:search" content="Ace Bazaar is an online shop for everything. Browse departments such as shoes, add items to your cart, and send your order on WhatsApp. Includes delivery and returns info, FAQ and contact links. Warm black-and-gold look, like a marketplace app.">
 <style>
 :root{--bg:#fafaf7;--card:#fff;--ink:#161616;--mute:#6b6b66;--line:#e6e4dc;--gold:#c8962b;--goldink:#fff;--wa:#1faa59;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111110;--card:#1b1b19;--ink:#f3f1ea;--mute:#a4a29a;--line:#2e2d29;--gold:#e0b04a;--goldink:#1a1400;--bad:#ee7a6b}}
@@ -60,6 +60,9 @@ label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 3px}
 .hide{display:none}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px}
 .gal img{flex:none;width:100%;max-height:340px;object-fit:cover;scroll-snap-align:center;display:block}
+.depts{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.dt{flex:none;min-width:108px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:2px;align-items:center;font:inherit}
+.dt.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.di{font-size:1.9rem;line-height:1.2}
 .ban{background:var(--gold);color:var(--goldink);font-weight:800;text-align:center;border-radius:12px;padding:10px 12px;margin-bottom:12px}
 .tg2{position:absolute;top:34px;left:8px;background:var(--bad);color:#fff;font-size:.68rem;font-weight:800;border-radius:99px;padding:2px 8px}
 .card s{color:var(--mute)}
@@ -73,44 +76,48 @@ label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 3px}
 </head>
 <body>
 <header>
-  <div class="logo">Ace <span>SoleMate</span></div>
+  <div class="logo">Ace <span>Bazaar</span></div>
   <div class="hd"><button class="ib" id="wbtn">♥ Saved</button><button class="ib" id="cbtn">🛒 Cart<i id="cn">0</i></button></div>
 </header>
 <main>
   <div id="ban"></div>
-  <div class="hero"><h1>Welcome to Ace SoleMate 👋</h1><p>Comfortable, stylish shoes for every step. We’re happy to help you find your perfect pair.</p><a class="btn" href="#shop">Shop shoes</a></div>
-  <div class="trust"><div><b>🚚 Delivery</b>Nationwide, fee confirmed on WhatsApp</div><div><b>💵 Pay on delivery</b>Available in selected areas</div><div><b>🔁 Easy exchange</b>Wrong size? Message us</div><div><b>💬 Quick replies</b>We answer on WhatsApp</div></div>
+  <div class="hero"><h1>Welcome to Ace Bazaar 👋</h1><p>Everything you need, in one place. Choose your items, order on WhatsApp, and we deliver to you.</p><a class="btn" href="#shop">Start shopping</a></div>
+  <div class="trust"><div><b>🚚 Delivery</b>Nationwide, fee confirmed on WhatsApp</div><div><b>💵 Pay on delivery</b>Available in selected areas</div><div><b>🔁 Easy returns</b>Problem with an item? Message us</div><div><b>💬 Quick replies</b>We answer on WhatsApp</div></div>
 
-  <h2 id="shop" style="margin-top:20px">Our shoes</h2>
-  <div class="tools"><input id="sq" type="search" placeholder="Search: sneakers, cover shoes, loafers…"><select id="so"><option value="d">Sort</option><option value="l">Price: low</option><option value="h">Price: high</option></select></div>
+  <h2 style="margin-top:20px">Shop by department</h2>
+  <div class="depts" id="depts"></div>
+  <h2 id="shop" style="margin-top:20px">Products</h2>
+  <div class="tools"><input id="sq" type="search" placeholder="Search for anything…"><select id="so"><option value="d">Sort</option><option value="l">Price: low</option><option value="h">Price: high</option></select></div>
   <div class="chips" id="chips"></div>
   <div class="grid" id="products"></div>
+  <div class="box" style="margin-top:22px;text-align:center"><h3>Can’t find what you need?</h3><p class="sm">Tell us the item you want. We will find it and send you the price.</p><a class="btn wa" href="https://wa.me/2348038918503?text=Hello%20Ace%20Bazaar%2C%20I%20am%20looking%20for%3A%20" target="_blank" rel="noopener">Request an item on WhatsApp</a></div>
 
-  <h2>Find your size</h2>
+  <h2>Shoe size guide</h2>
   <div class="box"><p class="sm" style="margin-top:0">Measure your foot from heel to longest toe and match it below (approximate). Between sizes? Pick the bigger one or message us.</p>
   <table><tr><th>EU size</th><th>38</th><th>39</th><th>40</th><th>41</th><th>42</th><th>43</th><th>44</th><th>45</th><th>46</th></tr><tr><td>Foot (cm)</td><td>24</td><td>24.6</td><td>25.3</td><td>26</td><td>26.6</td><td>27.3</td><td>28</td><td>28.6</td><td>29.3</td></tr></table></div>
 
   <h2>Our promise to you</h2>
   <div class="two">
-    <div class="box"><h3>We look after you</h3><ul><li>Honest photos and sizes</li><li>Friendly help before and after you buy</li><li>Your details are used only for your order</li></ul></div>
-    <div class="box"><h3>Delivery and exchange</h3><ul><li>We confirm delivery fee and time on WhatsApp</li><li>Wrong size or a problem? Tell us quickly and we’ll sort an exchange</li><li>Shoes must be unworn and in good condition</li></ul></div>
+    <div class="box"><h3>We look after you</h3><ul><li>Honest photos and descriptions</li><li>Friendly help before and after you buy</li><li>Your details are used only for your order</li></ul></div>
+    <div class="box"><h3>Delivery and exchange</h3><ul><li>We confirm delivery fee and time on WhatsApp</li><li>Wrong size or a problem? Tell us quickly and we’ll sort it out</li><li>Items must be unused and in good condition</li></ul></div>
   </div>
 
   <h2>Questions</h2>
-  <details><summary>How do I order?</summary><p>Pick a shoe, choose your size, add to cart and tap “Send order on WhatsApp”. We reply to confirm.</p></details>
-  <details><summary>How do I pay?</summary><p>You can pay by bank transfer, or pay on delivery where available. We’ll confirm on WhatsApp.</p></details>
-  <details><summary>Can I exchange my shoes?</summary><p>Yes. If the size doesn’t fit, message us and we’ll help you exchange.</p></details>
+  <details><summary>How do I order?</summary><p>Pick an item, choose your size or option if it has one, add to cart and tap “Send order on WhatsApp”. We reply to confirm.</p></details>
+  <details><summary>How do I pay?</summary><p>You can pay by transfer to our OPay account (8038918503, Nasir Ahmad Suleiman), or pay on delivery where available. After you pay, send your receipt on WhatsApp and we confirm.</p></details>
+  <details><summary>Can I return or exchange an item?</summary><p>Yes. If there is a problem or the size doesn’t fit, message us and we’ll help you.</p></details>
   <details><summary>How long does delivery take?</summary><p>It depends on your location. We tell you the time and fee when we confirm your order.</p></details>
 
   <h2>Contact us</h2>
   <div class="contact">
     <a href="tel:08038918503"><b>Call / WhatsApp</b>08038918503</a>
+    <a href="tel:07030073066"><b>Call / WhatsApp 2</b>07030073066</a>
     <a href="https://www.snapchat.com/add/Nasir-Ahmad6" target="_blank" rel="noopener"><b>Snapchat</b>Nasir-Ahmad6</a>
-    <a href="https://www.tiktok.com/@acesolemate" target="_blank" rel="noopener"><b>TikTok</b>Ace SoleMate</a>
+    <a href="https://www.tiktok.com/@acebazaar" target="_blank" rel="noopener"><b>TikTok</b>Ace Bazaar</a>
   </div>
 </main>
-<footer>© Ace SoleMate · 08038918503 · Snapchat: Nasir-Ahmad6 · TikTok: Ace SoleMate<br>Thank you for shopping with us 💛<br><a href="#" onclick="adminOpen();return false" style="color:var(--mute)">Owner</a></footer>
-<a class="fab" href="https://wa.me/2348038918503?text=Hello%20Ace%20SoleMate" target="_blank" rel="noopener">💬 Chat with us</a>
+<footer>© Ace Bazaar · 08038918503 / 07030073066 · Snapchat: Nasir-Ahmad6 · TikTok: Ace Bazaar<br>Thank you for shopping with us 💛<br><a href="#" onclick="adminOpen();return false" style="color:var(--mute)">Owner</a></footer>
+<a class="fab" href="https://wa.me/2348038918503?text=Hello%20Ace%20Bazaar" target="_blank" rel="noopener">💬 Chat with us</a>
 
 <div id="adm" class="adm"><div class="ain">
   <div class="row" style="align-items:center;justify-content:space-between"><b style="font-size:1.15rem">Owner panel</b><div class="row" style="flex:none"><button class="btn alt" onclick="adminClose()">Close</button><button class="btn alt" onclick="adminOut()">Log out</button></div></div>
@@ -120,14 +127,17 @@ label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 3px}
   <div class="box" style="margin:12px 0"><h3>Offers and banner</h3>
     <label>Banner text (example: Black Friday: up to 30% off!)</label><input id="a-ban">
     <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="a-on" style="width:auto"> Show the banner in the shop</label>
-    <label>Discount on ALL shoes (%)</label><input id="a-off" type="number" min="0" max="90" inputmode="numeric" value="0">
+    <label>Discount on ALL items (%)</label><input id="a-off" type="number" min="0" max="90" inputmode="numeric" value="0">
+    <label>Order inbox link (so orders go to your order book)</label><input id="a-ou" placeholder="https://script.google.com/macros/s/…/exec">
   </div>
-  <button class="btn" style="width:100%" onclick="formShow(-1)">+ Add shoe</button>
-  <div class="box hide" id="a-form" style="margin-top:12px"><h3 id="a-ft">Add a new shoe</h3>
-    <label>Shoe name</label><input id="a-n">
+  <button class="btn" style="width:100%" onclick="formShow(-1)">+ Add item</button>
+  <div class="box hide" id="a-form" style="margin-top:12px"><h3 id="a-ft">Add a new item</h3>
+    <label>Item name</label><input id="a-n">
     <div class="row"><div><label>Price (₦)</label><input id="a-p" type="number" inputmode="numeric"></div><div><label>Discount (%)</label><input id="a-o" type="number" min="0" max="90" inputmode="numeric" value="0"></div></div>
     <div class="row"><div><label>Label</label><select id="a-t"><option value="">None</option><option>New</option><option>Bestseller</option><option>Sale</option><option>Black Friday</option><option>Limited</option></select></div><div><label>Pairs sold</label><input id="a-s" type="number" min="0" inputmode="numeric" value="0"></div></div>
-    <label>Category</label><input id="a-c" list="a-cats" placeholder="Sneakers, Cover Shoes…"><datalist id="a-cats"></datalist>
+    <label>Department</label><input id="a-dp" list="a-depts" placeholder="Shoes, Fashion, Electronics…"><datalist id="a-depts"></datalist>
+    <label>Category inside the department</label><input id="a-c" list="a-cats" placeholder="Sneakers, Phones, Dresses…"><datalist id="a-cats"></datalist>
+    <label>Sizes or options (separate with commas, leave empty if none)</label><input id="a-sz" placeholder="e.g. S,M,L,XL or 38,39,40 or Red,Blue">
     <label>Description</label><textarea id="a-d" rows="2"></textarea>
     <label>Photos (you can choose many)</label><input id="a-f" type="file" accept="image/*" multiple><img id="a-pv" alt="" style="display:none;max-width:140px;border-radius:10px;margin-top:6px">
     <p class="sm" id="a-pc"></p>
@@ -136,7 +146,7 @@ label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 3px}
     <p class="sm" id="a-err" style="color:var(--bad)"></p>
     <div class="row"><button class="btn alt" onclick="formClear();$('a-form').classList.add('hide')">Cancel</button><button class="btn" onclick="shoeSave()">Save shoe</button></div>
   </div>
-  <h3 style="margin:18px 0 6px">Your shoes</h3>
+  <h3 style="margin:18px 0 6px">Your items</h3>
   <div id="a-list"></div>
 </div></div>
 
@@ -148,6 +158,10 @@ var DEFS=[["Classic Sneakers",25000,"👟","#e8d9b5","Sneakers","Bestseller","Li
 var SZ=[38,39,40,41,42,43,44,45,46],COL=["#e8d9b5","#cfe0ee","#e5cdb8","#d9ead3","#d8d0e6","#f0cfd8","#d6d6d6","#e3d2bf"];
 var cat="All",cart=[],wish=[],onlyW=false,sel=null,ed=-1,imgs=[],pend=null,key="",dirty=false;
 var SH=window.SHOES?JSON.parse(JSON.stringify(window.SHOES)):DEFS;
+var DEPTS={"Shoes":"👟","Fashion":"👕","Phones & Gadgets":"📱","Electronics":"🔌","Home & Kitchen":"🏠","Beauty & Care":"💄","Groceries & Food":"🛒","Kids & Toys":"🧸","Sports & Fitness":"🏋️","Bags & Accessories":"👜","Others":"📦"};
+SH.forEach(function(s){if(!s.dept)s.dept="Shoes"});
+var dept="All";
+function sizesOf(s){if(s.sizes!==undefined&&s.sizes!==null)return String(s.sizes).split(",").map(function(x){return x.trim()}).filter(Boolean);return s.dept==="Shoes"?SZ:[]}
 var SET=window.SETTINGS?JSON.parse(JSON.stringify(window.SETTINGS)):{banner:"",on:false,off:0};
 function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lw(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -156,19 +170,23 @@ function $(i){return document.getElementById(i)}
 function naira(n){return "₦"+Number(n).toLocaleString("en-NG")}
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
 function pics(s){return s.imgs&&s.imgs.length?s.imgs:(s.img?[s.img]:[])}
-function ask(i){window.open("https://wa.me/2348038918503?text="+encodeURIComponent("Hello Ace SoleMate, I’m interested in "+SH[i].name+". What is the price?"),"_blank")}
+function ask(i){window.open("https://wa.me/2348038918503?text="+encodeURIComponent("Hello Ace Bazaar, I’m interested in "+SH[i].name+". What is the price?"),"_blank")}
+function payBox(){return '<div class="box" style="margin:10px 0"><b>Pay by transfer</b><br><span class="sm">Bank: OPay</span><br><span class="sm">Account number:</span> <b>8038918503</b> <button class="btn alt" style="padding:4px 10px;font-size:.8rem" onclick="try{navigator.clipboard.writeText(\'8038918503\')}catch(e){}this.textContent=\'Copied ✓\'">Copy</button><br><span class="sm">Account name:</span> <b>Nasir Ahmad Suleiman</b><p class="sm" style="margin:6px 0 0">After you pay, send your receipt on WhatsApp.</p></div>'}
 function pct(s){return Math.min(90,Math.max(+s.off||0,+SET.off||0))}
 function fp(s){return Math.round(s.price*(100-pct(s))/100)}
 function shop(){
-  var cs=["All"];SH.forEach(function(s){if(s.cat&&cs.indexOf(s.cat)<0)cs.push(s.cat)});if(cs.indexOf(cat)<0)cat="All";
+  var dp=["All"];SH.forEach(function(s){if(dp.indexOf(s.dept)<0)dp.push(s.dept)});if(dp.indexOf(dept)<0)dept="All";
+  $("depts").innerHTML=dp.map(function(c){var n=c==="All"?SH.length:SH.filter(function(s){return s.dept===c}).length;return '<button class="dt'+(c===dept?" on":"")+'" data-d="'+esc(c)+'"><span class="di">'+(c==="All"?"🛍️":(DEPTS[c]||"📦"))+'</span><b>'+esc(c)+'</b><span class="sm">'+n+' items</span></button>'}).join("");
+  [].forEach.call($("depts").children,function(b){b.onclick=function(){dept=b.getAttribute("data-d");cat="All";shop()}});
+  var cs=["All"];SH.forEach(function(s){if((dept==="All"||s.dept===dept)&&s.cat&&cs.indexOf(s.cat)<0)cs.push(s.cat)});if(cs.indexOf(cat)<0)cat="All";
   $("chips").innerHTML=cs.map(function(c){return '<button class="'+(c===cat?"on":"")+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("");
   [].forEach.call($("chips").children,function(b){b.onclick=function(){cat=b.getAttribute("data-c");shop()}});
   $("ban").innerHTML=(SET.on&&SET.banner)?'<div class="ban">'+esc(SET.banner)+'</div>':"";
   var q=$("sq").value.toLowerCase().trim(),L=[];
-  SH.forEach(function(s,i){if((cat==="All"||s.cat===cat)&&(!onlyW||wish.indexOf(s.name)>-1)&&(s.name+" "+s.cat).toLowerCase().indexOf(q)>-1)L.push(i)});
+  SH.forEach(function(s,i){if((dept==="All"||s.dept===dept)&&(cat==="All"||s.cat===cat)&&(!onlyW||wish.indexOf(s.name)>-1)&&(s.name+" "+s.cat+" "+s.dept).toLowerCase().indexOf(q)>-1)L.push(i)});
   var o=$("so").value;if(o==="l")L.sort(function(a,b){return fp(SH[a])-fp(SH[b])});if(o==="h")L.sort(function(a,b){return fp(SH[b])-fp(SH[a])});
   $("products").innerHTML=L.map(function(i){var s=SH[i],d=pct(s);
-    return '<div class="card"><div class="pic" style="background:'+s.color+'" onclick="prod('+i+')">'+(pics(s)[0]?'<img src="'+pics(s)[0]+'" alt="" loading="lazy">':s.emoji)+'</div>'+(s.tag?'<span class="tg">'+esc(s.tag)+'</span>':'')+(d&&s.price?'<span class="tg2">-'+d+'%</span>':'')+'<button class="heart" onclick="fav('+i+')" aria-label="Save">'+(wish.indexOf(s.name)>-1?"♥":"♡")+'</button><div class="b"><h3>'+esc(s.name)+'</h3><span><span class="price">'+(s.price?naira(fp(s)):'Ask for price')+'</span>'+(d&&s.price?' <s class="sm">'+naira(s.price)+'</s>':'')+'</span><span class="sm">'+esc(s.cat)+(s.n>0?' · 🔥 '+s.n+' sold':'')+'</span>'+(s.sold?'<button class="btn alt" disabled>Sold out</button>':(s.price?'<button class="btn" onclick="prod('+i+')">Choose size</button>':'<button class="btn wa" onclick="ask('+i+')">Ask for price</button>'))+'</div></div>'}).join("")||'<p class="sm">No shoes found. Try another word, or message us on 08038918503 and we’ll help.</p>';
+    return '<div class="card"><div class="pic" style="background:'+s.color+'" onclick="prod('+i+')">'+(pics(s)[0]?'<img src="'+pics(s)[0]+'" alt="" loading="lazy">':s.emoji)+'</div>'+(s.tag?'<span class="tg">'+esc(s.tag)+'</span>':'')+(d&&s.price?'<span class="tg2">-'+d+'%</span>':'')+'<button class="heart" onclick="fav('+i+')" aria-label="Save">'+(wish.indexOf(s.name)>-1?"♥":"♡")+'</button><div class="b"><h3>'+esc(s.name)+'</h3><span><span class="price">'+(s.price?naira(fp(s)):'Price coming soon')+'</span>'+(d&&s.price?' <s class="sm">'+naira(s.price)+'</s>':'')+'</span><span class="sm">'+esc(s.cat)+(s.n>0?' · 🔥 '+s.n+' sold':'')+'</span>'+(s.sold?'<button class="btn alt" disabled>Sold out</button>':(s.price?'<button class="btn" onclick="prod('+i+')">'+(sizesOf(s).length?'Choose size':'View item')+'</button>':'<button class="btn alt" disabled>Coming soon</button>'))+'</div></div>'}).join("")||'<p class="sm">No items found. Try another word, or message us on 08038918503 / 07030073066 and we’ll help.</p>';
 }
 function fav(i){var n=SH[i].name,k=wish.indexOf(n);if(k>-1)wish.splice(k,1);else wish.push(n);lw("ace_wish",JSON.stringify(wish));shop()}
 $("wbtn").onclick=function(){onlyW=!onlyW;this.style.borderColor=onlyW?"var(--gold)":"";shop();location.hash="shop"};
@@ -176,13 +194,13 @@ $("sq").oninput=shop;$("so").onchange=shop;
 function open(h){$("sheet").innerHTML=h;$("m").classList.add("open")}
 function closeM(){$("m").classList.remove("open")}
 $("m").onclick=function(e){if(e.target===$("m"))closeM()};
-function prod(i){var s=SH[i],d=pct(s),P=pics(s);sel={i:i,size:null};
+function prod(i){var s=SH[i],d=pct(s),P=pics(s),Z=sizesOf(s);sel={i:i,size:Z.length?null:"-"};
   var head='<div style="font-size:3rem;text-align:center;background:'+s.color+';border-radius:12px;padding:'+(P.length?'0;overflow:hidden':'14px')+'">'+(P.length?'<div class="gal">'+P.map(function(u){return '<img src="'+u+'" alt="">'}).join("")+'</div>':s.emoji)+'</div>'+(P.length>1?'<p class="sm" style="text-align:center;margin:4px 0 0">Swipe to see all '+P.length+' photos ➜</p>':'');
-  var info='<h3 style="margin:10px 0 0">'+esc(s.name)+'</h3><div><span class="price">'+(s.price?naira(fp(s)):'Ask for price')+'</span>'+(d&&s.price?' <s class="sm">'+naira(s.price)+'</s> <b style="color:var(--bad)">-'+d+'%</b>':'')+'</div><p class="sm">'+esc(s.desc)+(s.n>0?' · 🔥 '+s.n+' sold':'')+'</p>';
-  var tail=s.price?'<label>Choose your size (EU)</label><div class="sizes">'+SZ.map(function(z){return '<button onclick="pick('+z+',this)">'+z+'</button>'}).join("")+'</div><label>Quantity</label><input id="pq" type="number" min="1" value="1"><p id="pe" class="sm" style="color:var(--bad)"></p><div class="row"><button class="btn alt" onclick="closeM()">Close</button><button class="btn" onclick="add()">Add to cart</button></div>':'<div class="row" style="margin-top:12px"><button class="btn alt" onclick="closeM()">Close</button><button class="btn wa" onclick="ask('+i+')">Ask for price</button></div>';
+  var info='<h3 style="margin:10px 0 0">'+esc(s.name)+'</h3><div><span class="price">'+(s.price?naira(fp(s)):'Price coming soon')+'</span>'+(d&&s.price?' <s class="sm">'+naira(s.price)+'</s> <b style="color:var(--bad)">-'+d+'%</b>':'')+'</div><p class="sm">'+esc(s.desc)+(s.n>0?' · 🔥 '+s.n+' sold':'')+'</p>';
+  var tail=s.price?(Z.length?'<label>'+(s.dept==="Shoes"?"Choose your size (EU)":"Choose your size or option")+'</label><div class="sizes">'+Z.map(function(z){return '<button data-z="'+esc(z)+'" onclick="pick(this.getAttribute(\'data-z\'),this)">'+esc(z)+'</button>'}).join("")+'</div>':'')+'<label>Quantity</label><input id="pq" type="number" min="1" value="1"><p id="pe" class="sm" style="color:var(--bad)"></p><div class="row"><button class="btn alt" onclick="closeM()">Close</button><button class="btn" onclick="add()">Add to cart</button></div>':'<p class="sm">The price is coming soon. Please check again later.</p><div class="row" style="margin-top:12px"><button class="btn alt" onclick="closeM()">Close</button></div>';
   open(head+info+tail)}
 function pick(z,b){sel.size=z;[].forEach.call(document.querySelectorAll(".sizes button"),function(x){x.classList.remove("on")});b.classList.add("on")}
-function add(){if(!sel.size){$("pe").textContent="Please choose a size.";return}
+function add(){if(!sel.size){$("pe").textContent="Please choose a size or option.";return}
   var s=SH[sel.i],q=Math.max(1,+$("pq").value||1),f=cart.filter(function(c){return c.n===s.name&&c.size===sel.size})[0];
   if(f){f.qty+=q;f.pr=fp(s)}else cart.push({n:s.name,pr:fp(s),size:sel.size,qty:q});upd();showCart()}
 function upd(){$("cn").textContent=cart.reduce(function(a,c){return a+c.qty},0)}
@@ -190,15 +208,19 @@ function total(){return cart.reduce(function(a,c){return a+c.pr*c.qty},0)}
 function rm(k){cart.splice(k,1);upd();showCart()}
 $("cbtn").onclick=showCart;
 function showCart(){
-  if(!cart.length){open('<h3 style="margin:0">Your cart is empty</h3><p class="sm">Pick a pair you love and add it here.</p><button class="btn" onclick="closeM()">Browse shoes</button>');return}
-  open('<h3 style="margin:0 0 6px">Your cart</h3>'+cart.map(function(c,k){return '<div class="li"><span>'+esc(c.n)+' · size '+c.size+' × '+c.qty+'<br><b>'+naira(c.pr*c.qty)+'</b></span><button onclick="rm('+k+')">Remove</button></div>'}).join("")+'<div class="li"><b>Total</b><b>'+naira(total())+'</b></div><p class="sm">Delivery fee is confirmed on WhatsApp.</p><label>Your name</label><input id="cn1" autocomplete="name"><label>Phone number</label><input id="cp" type="tel" inputmode="tel" autocomplete="tel"><label>Delivery address</label><textarea id="ca" rows="2"></textarea><label>Payment</label><select id="cm"><option>Bank transfer</option><option>Pay on delivery (if available)</option></select><label>Note (optional)</label><input id="cx" placeholder="Colour, landmark, delivery time…"><p id="ce" class="sm" style="color:var(--bad)"></p><div class="row"><button class="btn alt" onclick="closeM()">Keep shopping</button><button class="btn wa" onclick="send()">Send order on WhatsApp</button></div>')}
+  if(!cart.length){open('<h3 style="margin:0">Your cart is empty</h3><p class="sm">Pick something you love and add it here.</p><button class="btn" onclick="closeM()">Browse items</button>');return}
+  open('<h3 style="margin:0 0 6px">Your cart</h3>'+cart.map(function(c,k){return '<div class="li"><span>'+esc(c.n)+(c.size&&c.size!=="-"?' · '+esc(c.size):'')+' × '+c.qty+'<br><b>'+naira(c.pr*c.qty)+'</b></span><button onclick="rm('+k+')">Remove</button></div>'}).join("")+'<div class="li"><b>Total</b><b>'+naira(total())+'</b></div><p class="sm">Delivery fee is confirmed on WhatsApp.</p><label>Your name</label><input id="cn1" autocomplete="name"><label>Phone number</label><input id="cp" type="tel" inputmode="tel" autocomplete="tel"><label>Delivery address</label><textarea id="ca" rows="2"></textarea><label>Payment</label><select id="cm"><option>Bank transfer (OPay)</option><option>Pay on delivery (if available)</option></select>'+payBox()+'<label>Note (optional)</label><input id="cx" placeholder="Colour, landmark, delivery time…"><p id="ce" class="sm" style="color:var(--bad)"></p><div class="row"><button class="btn alt" onclick="closeM()">Keep shopping</button><button class="btn wa" onclick="send()">Send order on WhatsApp</button></div>')}
 function send(){
   var n=$("cn1").value.trim(),p=$("cp").value.trim(),a=$("ca").value.trim();
   if(!n||!p||!a){$("ce").textContent="Please fill in your name, phone and address so we can deliver.";return}
-  var t="Hello Ace SoleMate, I’d like to order:\n"+cart.map(function(c,k){return (k+1)+". "+c.n+" – size "+c.size+" × "+c.qty+" – "+naira(c.pr*c.qty)}).join("\n")+"\nTotal: "+naira(total())+"\n\nName: "+n+"\nPhone: "+p+"\nAddress: "+a+"\nPayment: "+$("cm").value+($("cx").value.trim()?"\nNote: "+$("cx").value.trim():"");
-  var u="https://wa.me/2348038918503?text="+encodeURIComponent(t);
+  var oid="W"+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
+  var items=cart.map(function(c){return c.n+(c.size&&c.size!=="-"?" ("+c.size+")":"")+" x"+c.qty}).join("; ");
+  var tot=total(),pay=$("cm").value,note=$("cx").value.trim();
+  var t="Hello Ace Bazaar, I’d like to order (Order "+oid+"):\n"+cart.map(function(c,k){return (k+1)+". "+c.n+(c.size&&c.size!=="-"?" – "+c.size:"")+" × "+c.qty+" – "+naira(c.pr*c.qty)}).join("\n")+"\nTotal: "+naira(tot)+"\n\nName: "+n+"\nPhone: "+p+"\nAddress: "+a+"\nPayment: "+pay+(note?"\nNote: "+note:"");
+  var u="https://wa.me/2348038918503?text="+encodeURIComponent(t),saved=false;
+  if(SET.orderUrl){try{fetch(SET.orderUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({id:oid,name:n,phone:p,address:a,items:items,total:tot,payment:pay,note:note})});saved=true}catch(e){}}
   cart=[];upd();
-  open('<h3 style="margin:0">Almost done, thank you! 💛</h3><p>Tap the button to send your order to us on WhatsApp. We’ll reply to confirm the delivery fee and time.</p><a class="btn wa" style="display:block" href="'+u+'" target="_blank" rel="noopener">Send order on WhatsApp</a><p class="sm">Prefer to call? 08038918503</p><button class="btn alt" style="width:100%" onclick="closeM()">Close</button>');
+  open((saved?'<h3 style="margin:0">Order received, thank you! 💛</h3><p>Your order number is <b>'+oid+'</b>. Please also tap the button below to message us on WhatsApp, so we can confirm the delivery fee and time quickly.</p>':'<h3 style="margin:0">Almost done, thank you! 💛</h3><p>Tap the button to send your order to us on WhatsApp. We’ll reply to confirm the delivery fee and time.</p>')+(/Bank/.test(pay)?payBox():'')+'<a class="btn wa" style="display:block" href="'+u+'" target="_blank" rel="noopener">Send order on WhatsApp</a><p class="sm">Prefer to call? 08038918503</p><button class="btn alt" style="width:100%" onclick="closeM()">Close</button>');
 }
 
 /* ===== OWNER PANEL ===== */
@@ -231,17 +253,20 @@ async function login(){
 }
 function openAdmin(){
   try{var d=JSON.parse(ls("ace_store_draft")||"null");if(d&&!dirty){SH=d.SH;SET=d.SET;dirty=true}}catch(x){}
-  $("a-ban").value=SET.banner||"";$("a-on").checked=!!SET.on;$("a-off").value=SET.off||0;
+  $("a-ban").value=SET.banner||"";$("a-on").checked=!!SET.on;$("a-off").value=SET.off||0;$("a-ou").value=SET.orderUrl||"";
   $("adm").style.display="block";document.body.style.overflow="hidden";admRender();shop()}
 function adminClose(){$("adm").style.display="none";document.body.style.overflow=""}
 function adminOut(){key="";adminClose()}
 function dsave(){dirty=true;lw("ace_store_draft",JSON.stringify({SH:SH,SET:SET}));admRender();shop()}
 $("a-ban").onchange=function(){SET.banner=this.value.trim();dsave()};
 $("a-on").onchange=function(){SET.on=this.checked;dsave()};
+$("a-ou").onchange=function(){SET.orderUrl=this.value.trim();dsave()};
 $("a-off").onchange=function(){SET.off=Math.min(90,Math.max(0,+this.value||0));this.value=SET.off;dsave()};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function admRender(){
-  var cs=[];["Sneakers","Cover Shoes","Loafers","Slides","Boots","Heels"].concat(SH.map(function(s){return s.cat})).forEach(function(c){if(c&&cs.indexOf(c)<0)cs.push(c)});
+  var ds=Object.keys(DEPTS).concat(SH.map(function(s){return s.dept})).filter(function(c,i,a){return c&&a.indexOf(c)===i});
+  $("a-depts").innerHTML=ds.map(function(c){return '<option value="'+esc(c)+'">'}).join("");
+  var cs=[];["Sneakers","Slides","Sandals","Phones","Dresses","Kitchen"].concat(SH.map(function(s){return s.cat})).forEach(function(c){if(c&&cs.indexOf(c)<0)cs.push(c)});
   $("a-cats").innerHTML=cs.map(function(c){return '<option value="'+esc(c)+'">'}).join("");
   $("a-st").textContent=dirty?"You have changes that customers cannot see yet. Tap Publish to shop.":"Everything here is live in your shop.";
   var L=$("a-list");L.textContent="";
@@ -249,24 +274,25 @@ function admRender(){
     var r=el("div","item"),t=el("div","thumb");t.style.background=s.color;
     if(pics(s)[0]){var im=document.createElement("img");im.src=pics(s)[0];im.alt="";t.appendChild(im)}else t.textContent=s.emoji;
     var m=el("div","t");m.appendChild(el("b","",s.name));
-    m.appendChild(el("span","sm",(s.price?naira(s.price):"No price yet")+" · "+s.cat+(s.tag?" · "+s.tag:"")+(s.off?" · -"+s.off+"%":"")+(s.n?" · "+s.n+" sold":"")+(s.sold?" · SOLD OUT":"")));
+    m.appendChild(el("span","sm",(s.price?naira(s.price):"No price yet")+" · "+(s.dept||"Shoes")+" › "+s.cat+(s.tag?" · "+s.tag:"")+(s.off?" · -"+s.off+"%":"")+(s.n?" · "+s.n+" sold":"")+(s.sold?" · SOLD OUT":"")));
     r.appendChild(t);r.appendChild(m);
     var b1=el("button","","Edit");b1.onclick=function(){formShow(i)};
     var b2=el("button","",s.sold?"In stock":"Sold out");b2.onclick=function(){s.sold=!s.sold;dsave()};
     var b3=el("button","","Delete");b3.onclick=function(){if(pend===i){SH.splice(i,1);pend=null;dsave()}else{pend=i;b3.textContent="Sure?";setTimeout(function(){pend=null;b3.textContent="Delete"},3000)}};
     r.appendChild(b1);r.appendChild(b2);r.appendChild(b3);L.appendChild(r)});
 }
-function formClear(){ed=-1;imgs=[];$("a-pc").textContent="";["a-n","a-p","a-c","a-d"].forEach(function(k){$(k).value=""});$("a-o").value=0;$("a-s").value=0;$("a-t").value="";$("a-x").checked=false;$("a-e").selectedIndex=0;$("a-f").value="";$("a-pv").style.display="none";$("a-err").textContent="";$("a-ft").textContent="Add a new shoe"}
+function formClear(){ed=-1;imgs=[];$("a-pc").textContent="";["a-n","a-p","a-c","a-d","a-dp","a-sz"].forEach(function(k){$(k).value=""});$("a-o").value=0;$("a-s").value=0;$("a-t").value="";$("a-x").checked=false;$("a-e").selectedIndex=0;$("a-f").value="";$("a-pv").style.display="none";$("a-err").textContent="";$("a-ft").textContent="Add a new item"}
 function formShow(i){formClear();$("a-form").classList.remove("hide");
-  if(i>-1&&i!=null){var s=SH[i];ed=i;imgs=pics(s).slice();$("a-n").value=s.name;$("a-p").value=s.price;$("a-c").value=s.cat;$("a-d").value=s.desc||"";$("a-t").value=s.tag||"";$("a-o").value=s.off||0;$("a-s").value=s.n||0;$("a-e").value=s.emoji;$("a-x").checked=!!s.sold;
+  if(i>-1&&i!=null){var s=SH[i];ed=i;imgs=pics(s).slice();$("a-n").value=s.name;$("a-p").value=s.price;$("a-c").value=s.cat;$("a-dp").value=s.dept||"Shoes";$("a-sz").value=sizesOf(s).join(",");$("a-d").value=s.desc||"";$("a-t").value=s.tag||"";$("a-o").value=s.off||0;$("a-s").value=s.n||0;$("a-e").value=s.emoji;$("a-x").checked=!!s.sold;
     if(imgs[0]){$("a-pv").src=imgs[0];$("a-pv").style.display="block"}$("a-pc").textContent=imgs.length?imgs.length+" photo(s) saved. Tap Choose files to add more.":"";$("a-ft").textContent="Edit: "+s.name}
   $("a-form").scrollIntoView()}
 $("a-f").onchange=function(){var fs=[].slice.call(this.files),inp=this;if(!fs.length)return;
   fs.forEach(function(f){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){if(imgs.length>=8)return;var sc=Math.min(1,600/im.width),cv=document.createElement("canvas");cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);imgs.push(cv.toDataURL("image/jpeg",.72));$("a-pv").src=imgs[0];$("a-pv").style.display="block";$("a-pc").textContent=imgs.length+" photo(s) added (up to 8)."};im.onerror=function(){$("a-err").textContent="Could not read a photo."};im.src=fr.result};fr.readAsDataURL(f)});inp.value=""};
 function shoeSave(){
   var n=$("a-n").value.trim(),p=+$("a-p").value,c=$("a-c").value.trim();
-  if(!n||!c){$("a-err").textContent="Please fill the name and category. Price is optional.";return}
-  var o={name:n,price:p,emoji:$("a-e").value,color:ed>-1?SH[ed].color:COL[SH.length%COL.length],cat:c,tag:$("a-t").value,desc:$("a-d").value.trim(),imgs:imgs.slice(),img:"",sold:$("a-x").checked,off:Math.min(90,Math.max(0,+$("a-o").value||0)),n:Math.max(0,+$("a-s").value||0)};
+  var dp=$("a-dp").value.trim(),sz=$("a-sz").value.trim();
+  if(!n||!c||!dp){$("a-err").textContent="Please fill the name, department and category. Price is optional.";return}
+  var o={name:n,price:p,dept:dp,sizes:sz,emoji:$("a-e").value,color:ed>-1?SH[ed].color:COL[SH.length%COL.length],cat:c,tag:$("a-t").value,desc:$("a-d").value.trim(),imgs:imgs.slice(),img:"",sold:$("a-x").checked,off:Math.min(90,Math.max(0,+$("a-o").value||0)),n:Math.max(0,+$("a-s").value||0)};
   if(ed>-1)SH[ed]=o;else SH.unshift(o);
   formClear();$("a-form").classList.add("hide");dsave()}
 async function pubShop(){
