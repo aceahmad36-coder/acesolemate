@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Ace SoleMate – Order Book</title>
+<title>Ace Bazaar – Order Book</title>
 <style>
 :root{--bg:#fafaf7;--card:#fff;--ink:#161616;--mute:#6b6b66;--line:#e6e4dc;--gold:#c8962b;--goldink:#fff;--ok:#1f8a4c;--warn:#b86e00;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111110;--card:#1b1b19;--ink:#f3f1ea;--mute:#a4a29a;--line:#2e2d29;--gold:#e0b04a;--goldink:#1a1400;--ok:#4cc27f;--warn:#e8a43a;--bad:#ee7a6b}}
@@ -39,7 +39,7 @@ label{display:block;font-size:.8rem;color:var(--mute);margin:10px 0 3px}
 </style>
 </head>
 <body>
-<header><div class="logo">Ace <span>SoleMate</span> · Order Book</div><div class="row" style="flex:none"><button class="btn" id="add">+ New</button><button class="btn alt" id="lockb">Lock</button></div></header>
+<header><div class="logo">Ace <span>Bazaar</span> · Order Book</div><div class="row" style="flex:none"><button class="btn" id="add">+ New</button><button class="btn alt" id="lockb">Lock</button></div></header>
 <main>
 <section id="lock">
   <h2>Owner login</h2>
@@ -59,8 +59,8 @@ label{display:block;font-size:.8rem;color:var(--mute);margin:10px 0 3px}
     <b>New order</b>
     <label>Customer name</label><input id="f-name">
     <div class="row"><div><label>Phone</label><input id="f-phone" type="tel" inputmode="tel"></div><div><label>Came from</label><select id="f-src"><option>WhatsApp</option><option>Snapchat</option><option>TikTok</option><option>Call</option><option>Walk-in</option></select></div></div>
-    <label>Shoe</label><input id="f-shoe" list="shoes" placeholder="e.g. Black Cover Shoes">
-    <datalist id="shoes"><option>Classic Sneakers</option><option>Air Runner</option><option>Leather Loafers</option><option>Comfort Slides</option><option>Street Boots</option><option>Classic Heels</option><option>Black Cover Shoes</option><option>Brown Cover Shoes</option></datalist>
+    <label>Item</label><input id="f-shoe" list="shoes" placeholder="e.g. Phone case, sneakers…">
+    <datalist id="shoes"></datalist>
     <div class="row"><div><label>Size</label><input id="f-size" inputmode="numeric"></div><div><label>Qty</label><input id="f-qty" type="number" min="1" value="1"></div></div>
     <div class="row"><div><label>Price each (₦)</label><input id="f-price" type="number" inputmode="numeric"></div><div><label>Delivery fee (₦)</label><input id="f-fee" type="number" inputmode="numeric" value="0"></div></div>
     <label>Address</label><textarea id="f-addr" rows="2"></textarea>
@@ -69,9 +69,26 @@ label{display:block;font-size:.8rem;color:var(--mute);margin:10px 0 3px}
     <div class="row"><button class="btn alt" id="cancel">Cancel</button><button class="btn" id="save">Save order</button></div>
   </div>
 
-  <div class="bar"><input id="q" placeholder="Search name, phone, shoe…"></div>
+  <div class="bar"><input id="q" placeholder="Search name, phone, item…"></div>
   <div class="bar"><select id="flt"><option value="all">All orders</option><option>Pending</option><option>Paid</option><option>Delivered</option><option>Cancelled</option></select><button class="btn alt" id="copy">Copy list</button></div>
   <div id="list"></div>
+
+  <div class="panel">
+    <b>Online orders from your shop</b>
+    <p class="sm" id="on-st">Not connected yet.</p>
+    <input id="on-url" placeholder="Order inbox link (https://script.google.com/…/exec)">
+    <input id="on-key" type="password" placeholder="Secret word" style="margin-top:8px">
+    <div class="row" style="margin-top:8px"><button class="btn" id="on-save">Save</button><button class="btn alt" id="on-now">Check now</button></div>
+    <p class="sm">New orders from your shop appear here by themselves, about once a minute while this page is open.</p>
+  </div>
+
+  <div class="panel">
+    <b>Sync phone and laptop</b>
+    <p class="sm" id="sy"></p>
+    <input id="key" type="password" placeholder="Paste your GitHub key here">
+    <div class="row" style="margin-top:8px"><button class="btn" id="ksv">Save key</button><button class="btn alt" id="snow">Sync now</button></div>
+    <p class="sm">Use the same key on each device. Your orders are saved in your private folder on GitHub.</p>
+  </div>
 
   <div class="panel">
     <b>Backup</b>
@@ -82,20 +99,46 @@ label{display:block;font-size:.8rem;color:var(--mute);margin:10px 0 3px}
 </section>
 </main>
 <script>
-var KEY="ace_orders",orders=[],pend=null;
+var GH="https://api.github.com/repos/aceahmad36-coder/";
+function tok(){try{return localStorage.getItem("ace_gh")||""}catch(e){return ""}}
+function b64(s){var b=new TextEncoder().encode(s),r="";for(var i=0;i<b.length;i+=8192)r+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(r)}
+function unb64(s){var r=atob(s.replace(/\s/g,"")),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return new TextDecoder().decode(u)}
+function gh(m,repo,path,body){return fetch(GH+repo+"/contents/"+path+(m==="GET"?"?t="+Date.now():""),{method:m,headers:{"Authorization":"Bearer "+tok(),"Accept":"application/vnd.github+json"},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){return{ok:r.ok,status:r.status,j:j}})})}
+var KEY="ace_orders",orders=[],all=[],pend=null,sha=null,busy=false,again=false,DR="acesolemate-data";
 function $(i){return document.getElementById(i)}
 function naira(n){return "₦"+Number(n||0).toLocaleString("en-NG")}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function load(){try{orders=JSON.parse(get(KEY)||"[]")}catch(e){orders=[]}}
-function persist(){put(KEY,JSON.stringify(orders))}
+function load(){try{all=JSON.parse(get(KEY)||"[]")}catch(e){all=[]}view()}
+function view(){orders=all.filter(function(o){return!o.del})}
+function persist(){view();put(KEY,JSON.stringify(all));sync()}
+function merge(d){var m={};all.forEach(function(o){m[o.id]=o});d.forEach(function(o){if(!o||!o.id)return;var c=m[o.id];if(!c){all.push(o);m[o.id]=o}else if((o.upd||o.ts||0)>(c.upd||c.ts||0)){Object.keys(c).forEach(function(k){delete c[k]});Object.assign(c,o)}});all.sort(function(a,b){return b.ts-a.ts});view()}
+function st(t,bad){var e=$("sy");if(!e)return;e.textContent=t;e.style.color=bad?"var(--bad)":""}
+function pull(){return gh("GET",DR,"orders.json").then(function(r){
+  if(r.status===404){sha=null;return ""}
+  if(r.status===401)throw "Your key is wrong or old. Make a new key.";
+  if(!r.ok)throw "Cannot reach your private folder (code "+r.status+").";
+  sha=r.j.sha;var txt=r.j.content?unb64(r.j.content):"[]";merge(JSON.parse(txt));put(KEY,JSON.stringify(all));return JSON.stringify(JSON.parse(txt))})}
+function sync(){
+  if(!tok()){st("Not synced yet. Paste your key below to sync phone and laptop.");return}
+  if(busy){again=true;return}
+  busy=true;st("Syncing…");
+  pull().then(function(remote){
+    if(remote===JSON.stringify(all)||(!all.length&&!sha))return null;
+    return gh("PUT",DR,"orders.json",{message:"orders",content:b64(JSON.stringify(all)),sha:sha||undefined})})
+  .then(function(r){
+    if(r&&!r.ok){if(r.status===404)throw "Private folder not found. Create a PRIVATE repository named acesolemate-data (tick Add a README).";if(r.status===401||r.status===403)throw "Your key cannot save here. Check the key settings.";if(r.status===409||r.status===422){again=true;return}throw "Sync failed (code "+r.status+")."}
+    if(r&&r.ok)sha=r.j.content.sha;st("Synced ✓ "+new Date().toLocaleTimeString("en-NG"))})
+  .catch(function(e){st(typeof e==="string"?e:"No internet. Saved on this phone. It will sync later.",true)})
+  .then(function(){busy=false;view();render();if(again){again=false;sync()}})
+}
 
 function showLock(){$("lock").classList.remove("hide");$("app").classList.add("hide");$("add").classList.add("hide");$("lockb").classList.add("hide");$("lk").textContent=get("ace_pin")?"Enter your PIN to open your order book.":"First time: choose a PIN of at least 4 digits."}
 $("open").onclick=function(){var v=$("pin").value.trim(),p=get("ace_pin");
   if(!p){if(v.length<4){$("lke").textContent="PIN must be at least 4 digits.";return}put("ace_pin",v)}
   else if(v!==p){$("lke").textContent="Wrong PIN.";return}
-  $("pin").value="";$("lke").textContent="";$("lock").classList.add("hide");$("app").classList.remove("hide");$("add").classList.remove("hide");$("lockb").classList.remove("hide");load();render()};
+  $("pin").value="";$("lke").textContent="";$("lock").classList.add("hide");$("app").classList.remove("hide");$("add").classList.remove("hide");$("lockb").classList.remove("hide");load();render();sync();pullOnline();if(!onTimer)onTimer=setInterval(pullOnline,60000)};
 $("lockb").onclick=showLock;
 
 $("add").onclick=function(){$("form").classList.toggle("hide")};
@@ -104,10 +147,10 @@ $("save").onclick=function(){
   var n=$("f-name").value.trim(),s=$("f-shoe").value.trim();
   if(!n||!s){$("err").textContent="Enter the customer name and the shoe.";return}
   var qty=Math.max(1,+$("f-qty").value||1),price=+$("f-price").value||0,fee=+$("f-fee").value||0;
-  orders.unshift({id:"o"+Date.now(),ts:Date.now(),name:n,phone:$("f-phone").value.trim(),src:$("f-src").value,shoe:s,size:$("f-size").value.trim()||"-",qty:qty,price:price,fee:fee,total:qty*price+fee,addr:$("f-addr").value.trim()||"-",note:$("f-note").value.trim(),status:"Pending"});
+  all.unshift({id:"o"+Date.now(),ts:Date.now(),upd:Date.now(),name:n,phone:$("f-phone").value.trim(),src:$("f-src").value,shoe:s,size:$("f-size").value.trim()||"-",qty:qty,price:price,fee:fee,total:qty*price+fee,addr:$("f-addr").value.trim()||"-",note:$("f-note").value.trim(),status:"Pending"});
   persist();["f-name","f-phone","f-shoe","f-size","f-price","f-addr","f-note"].forEach(function(k){$(k).value=""});$("f-qty").value=1;$("f-fee").value=0;$("err").textContent="";$("form").classList.add("hide");render()};
 
-function msg(o){var m={Pending:"Hello "+o.name+", thank you for your order from Ace SoleMate! We have received your order for "+o.shoe+" (size "+o.size+", total "+naira(o.total)+"). We will confirm your delivery details shortly.",Paid:"Hello "+o.name+", we have received your payment for "+o.shoe+". Thank you! Your order is being prepared for delivery.",Delivered:"Hello "+o.name+", we hope you love your "+o.shoe+"! If anything is not right, message us and we will help. Thank you for choosing Ace SoleMate.",Cancelled:"Hello "+o.name+", your order for "+o.shoe+" has been cancelled. You are always welcome to order again. Ace SoleMate."};return m[o.status]}
+function msg(o){var m={Pending:"Hello "+o.name+", thank you for your order from Ace Bazaar! We have received your order for "+o.shoe+" ("+(o.size&&o.size!=="-"?"size "+o.size+", ":"")+"total "+naira(o.total)+"). We will confirm your delivery details shortly. To pay, transfer to OPay 8038918503 (Nasir Ahmad Suleiman) and send us the receipt.",Paid:"Hello "+o.name+", we have received your payment for "+o.shoe+". Thank you! Your order is being prepared for delivery.",Delivered:"Hello "+o.name+", we hope you love your "+o.shoe+"! If anything is not right, message us and we will help. Thank you for choosing Ace Bazaar.",Cancelled:"Hello "+o.name+", your order for "+o.shoe+" has been cancelled. You are always welcome to order again. Ace Bazaar."};return m[o.status]}
 var rng=7;
 function short(n){return n>=1e6?(n/1e6).toFixed(1)+"M":n>=1000?Math.round(n/1000)+"k":""+Math.round(n)}
 function chart(){
@@ -144,23 +187,47 @@ function render(){
   L.forEach(function(o){
     var c=el("div","order"),t=el("div","top");
     t.appendChild(el("span","",o.name));t.appendChild(el("span","tag "+o.status,o.status));c.appendChild(t);
-    c.appendChild(el("div","",o.shoe+" · Size "+o.size+" · Qty "+o.qty+" · "+naira(o.total)+(o.fee?" (delivery "+naira(o.fee)+")":"")));
+    c.appendChild(el("div","",o.shoe+(o.size&&o.size!=="-"?" · Size "+o.size:"")+(o.qty?" · Qty "+o.qty:"")+" · "+naira(o.total)+(o.fee?" (delivery "+naira(o.fee)+")":"")));
     c.appendChild(el("div","sm",(o.phone||"-")+" · "+o.src+" · "+o.addr+(o.note?" · "+o.note:"")+" · "+new Date(o.ts).toLocaleString("en-NG")));
     var a=el("div","acts"),s=document.createElement("select");
     ["Pending","Paid","Delivered","Cancelled"].forEach(function(x){var op=el("option","",x);if(x===o.status)op.selected=true;s.appendChild(op)});
-    s.onchange=function(){o.status=s.value;persist();render()};a.appendChild(s);
+    s.onchange=function(){o.status=s.value;o.upd=Date.now();persist();render()};a.appendChild(s);
     if(o.phone){var call=el("a","","Call");call.href="tel:"+o.phone;a.appendChild(call);
       var num=o.phone.replace(/\D/g,"");if(num.charAt(0)==="0")num="234"+num.slice(1);
       var w=el("a","","WhatsApp ✉");w.href="https://wa.me/"+num+"?text="+encodeURIComponent(msg(o));w.target="_blank";w.rel="noopener";a.appendChild(w)}
     var d=el("button","","Delete");
-    d.onclick=function(){if(pend===o.id){orders=orders.filter(function(x){return x.id!==o.id});persist();pend=null;render()}else{pend=o.id;d.textContent="Tap again to delete";setTimeout(function(){pend=null;d.textContent="Delete"},3000)}};
+    d.onclick=function(){if(pend===o.id){o.del=true;o.upd=Date.now();persist();pend=null;render()}else{pend=o.id;d.textContent="Tap again to delete";setTimeout(function(){pend=null;d.textContent="Delete"},3000)}};
     a.appendChild(d);c.appendChild(a);box.appendChild(c)});
 }
 $("q").oninput=render;$("flt").onchange=render;
 $("copy").onclick=function(){var b=this,t=orders.map(function(o){return new Date(o.ts).toLocaleDateString("en-NG")+" | "+o.name+" | "+o.phone+" | "+o.shoe+" size "+o.size+" x"+o.qty+" | "+naira(o.total)+" | "+o.status}).join("\n");try{navigator.clipboard.writeText(t);b.textContent="Copied ✓"}catch(e){b.textContent="Cannot copy"}setTimeout(function(){b.textContent="Copy list"},1500)};
-$("down").onclick=function(){var blob=new Blob([JSON.stringify(orders)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ace-solemate-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();put("ace_bk",Date.now());render()};
+$("down").onclick=function(){var blob=new Blob([JSON.stringify(all)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ace-solemate-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();put("ace_bk",Date.now());render()};
 $("rest").onclick=function(){$("file").click()};
-$("file").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;var ids={};orders.forEach(function(o){ids[o.id]=1});d.forEach(function(o){if(o&&o.id&&!ids[o.id])orders.push(o)});orders.sort(function(a,b){return b.ts-a.ts});persist();render();$("bk").textContent="Backup restored ✓"}catch(e){$("bk").textContent="That file is not a valid backup."}};r.readAsText(f)};
+$("file").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;merge(d);persist();render();$("bk").textContent="Backup restored ✓"}catch(e){$("bk").textContent="That file is not a valid backup."}};r.readAsText(f)};
+$("ksv").onclick=function(){var v=$("key").value.trim();if(!v)return;put("ace_gh",v);$("key").value="";sync()};
+var onBusy=false,onTimer=null;
+function onSt(t,bad){var e=$("on-st");e.textContent=t;e.style.color=bad?"var(--bad)":""}
+function pullOnline(){
+  var u=get("ace_ou"),k=get("ace_os");
+  if(!u||!k){onSt("Not connected yet. Paste the link and your secret word below.");return}
+  if(onBusy)return;onBusy=true;onSt("Checking…");
+  fetch(u+(u.indexOf("?")>-1?"&":"?")+"key="+encodeURIComponent(k)+"&t="+Date.now())
+   .then(function(r){return r.json()})
+   .then(function(j){
+     if(!j.ok)throw (j.error==="locked"?"Wrong secret word.":"The link did not answer correctly.");
+     var ids={};all.forEach(function(x){ids[x.id]=1});var add=0;
+     (j.orders||[]).forEach(function(x){var id=String(x.id||"");if(!id||ids[id])return;ids[id]=1;
+       all.unshift({id:id,ts:new Date(x.time).getTime()||Date.now(),upd:Date.now(),name:String(x.name||""),phone:String(x.phone||""),src:"Website",shoe:String(x.items||""),size:"-",qty:"",price:0,fee:0,total:Number(x.total)||0,addr:String(x.address||"-"),note:[x.payment,x.note].filter(Boolean).join(" · "),status:"Pending"});add++});
+     if(add){all.sort(function(a,b){return b.ts-a.ts});persist();render();document.title="("+add+") New order! – Ace Bazaar";setTimeout(function(){document.title="Ace Bazaar – Order Book"},8000)}
+     onSt("Connected ✓ "+(add?add+" new online order(s) added. ":"No new orders. ")+"Checked "+new Date().toLocaleTimeString("en-NG"))})
+   .catch(function(e){onSt(typeof e==="string"?e:"Could not reach the link. Check your internet.",true)})
+   .then(function(){onBusy=false})
+}
+$("on-url").value=get("ace_ou")||"";
+$("on-key").placeholder=get("ace_os")?"Secret word saved ✓ (type a new one to change)":"Secret word";
+$("on-save").onclick=function(){var u=$("on-url").value.trim(),k=$("on-key").value.trim();if(u)put("ace_ou",u);if(k){put("ace_os",k);$("on-key").value="";$("on-key").placeholder="Secret word saved ✓ (type a new one to change)"}pullOnline()};
+$("on-now").onclick=pullOnline;
+$("snow").onclick=sync;
 showLock();
 </script>
 </body>
