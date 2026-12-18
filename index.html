@@ -153,6 +153,7 @@ label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 3px}
 <div class="modal" id="m"><div class="sheet" id="sheet"></div></div>
 
 <script src="shoes.js"></script>
+<script src="prices.js"></script>
 <script>
 var DEFS=[["Classic Sneakers",25000,"👟","#e8d9b5","Sneakers","Bestseller","Light, comfortable everyday sneakers."],["Air Runner",32000,"👟","#cfe0ee","Sneakers","New","Cushioned sole for walking and running."],["Leather Loafers",38000,"👞","#e5cdb8","Loafers","","Smart slip-on loafers for work or outings."],["Comfort Slides",9500,"🩴","#d9ead3","Slides","","Easy, soft slides for home and outdoors."],["Street Boots",42000,"🥾","#d8d0e6","Boots","","Strong boots with a stylish street look."],["Classic Heels",30000,"👠","#f0cfd8","Heels","","Elegant heels for events and office."],["Black Cover Shoes",35000,"👞","#d6d6d6","Cover Shoes","Bestseller","Closed formal shoes in black."],["Brown Cover Shoes",36000,"👞","#e3d2bf","Cover Shoes","","Closed formal shoes in brown."]].map(function(a){return{name:a[0],price:a[1],emoji:a[2],color:a[3],cat:a[4],tag:a[5],desc:a[6],img:"",sold:false,off:0,n:0}});
 var SZ=[38,39,40,41,42,43,44,45,46],COL=["#e8d9b5","#cfe0ee","#e5cdb8","#d9ead3","#d8d0e6","#f0cfd8","#d6d6d6","#e3d2bf"];
@@ -160,6 +161,8 @@ var cat="All",cart=[],wish=[],onlyW=false,sel=null,ed=-1,imgs=[],pend=null,key="
 var SH=window.SHOES?JSON.parse(JSON.stringify(window.SHOES)):DEFS;
 var DEPTS={"Shoes":"👟","Fashion":"👕","Phones & Gadgets":"📱","Electronics":"🔌","Home & Kitchen":"🏠","Beauty & Care":"💄","Groceries & Food":"🛒","Kids & Toys":"🧸","Sports & Fitness":"🏋️","Bags & Accessories":"👜","Others":"📦"};
 SH.forEach(function(s){if(!s.dept)s.dept="Shoes"});
+if(window.PRICES)SH.forEach(function(s){if(!s.price&&PRICES[s.name])s.price=PRICES[s.name]});
+if(window.NAMES)SH.forEach(function(s){if(NAMES[s.name])s.name=NAMES[s.name]});
 var dept="All";
 function sizesOf(s){if(s.sizes!==undefined&&s.sizes!==null)return String(s.sizes).split(",").map(function(x){return x.trim()}).filter(Boolean);return s.dept==="Shoes"?SZ:[]}
 var SET=window.SETTINGS?JSON.parse(JSON.stringify(window.SETTINGS)):{banner:"",on:false,off:0};
