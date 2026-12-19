@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aceahmad36-coder.github.io/acesolemate/sitemap.xml
