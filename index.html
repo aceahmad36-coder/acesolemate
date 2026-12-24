@@ -1,10 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-NG">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ace Bazaar – Shop Everything</title>
-<meta name="claude:search" content="Ace Bazaar is an online shop for everything. Browse departments such as shoes, add items to your cart, and send your order on WhatsApp. Includes delivery and returns info, FAQ and contact links. Warm black-and-gold look, like a marketplace app.">
+<meta name="description" content="Ace Bazaar is an online store in Nigeria. Shop shoes, sandals, slides, sneakers and more. Order on WhatsApp, pay by transfer or on delivery, and get your items delivered.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://aceahmad36-coder.github.io/acesolemate/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ace Bazaar">
+<meta property="og:title" content="Ace Bazaar – Shop Everything Online">
+<meta property="og:description" content="Shoes, sandals, slides, sneakers and more. Order on WhatsApp and we deliver.">
+<meta property="og:url" content="https://aceahmad36-coder.github.io/acesolemate/">
+<meta property="og:image" content="https://aceahmad36-coder.github.io/acesolemate/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050505">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"Ace Bazaar","url":"https://aceahmad36-coder.github.io/acesolemate/","logo":"https://aceahmad36-coder.github.io/acesolemate/icon-512.png","image":"https://aceahmad36-coder.github.io/acesolemate/og-image.png","description":"Online store in Nigeria for shoes, sandals, slides, sneakers and more. Order on WhatsApp.","telephone":"+2348038918503","areaServed":"NG","priceRange":"NGN","sameAs":["https://www.snapchat.com/add/Nasir-Ahmad6"],"contactPoint":[{"@type":"ContactPoint","telephone":"+2348038918503","contactType":"customer service","availableLanguage":["English","Hausa"]},{"@type":"ContactPoint","telephone":"+2347030073066","contactType":"customer service"}]}</script>
 <style>
 :root{--bg:#fafaf7;--card:#fff;--ink:#161616;--mute:#6b6b66;--line:#e6e4dc;--gold:#c8962b;--goldink:#fff;--wa:#1faa59;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111110;--card:#1b1b19;--ink:#f3f1ea;--mute:#a4a29a;--line:#2e2d29;--gold:#e0b04a;--goldink:#1a1400;--bad:#ee7a6b}}
@@ -63,6 +77,7 @@ label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 3px}
 .depts{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
 .dt{flex:none;min-width:108px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:2px;align-items:center;font:inherit}
 .dt.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.di{font-size:1.9rem;line-height:1.2}
+.rel{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}.relb{flex:none;width:112px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:2px}.rp{display:grid;place-items:center;height:84px;border-radius:8px;overflow:hidden;font-size:2rem}.rp img{width:100%;height:100%;object-fit:cover}.rn{font-size:.78rem;font-weight:700;line-height:1.2;max-height:2.4em;overflow:hidden}
 .ban{background:var(--gold);color:var(--goldink);font-weight:800;text-align:center;border-radius:12px;padding:10px 12px;margin-bottom:12px}
 .tg2{position:absolute;top:34px;left:8px;background:var(--bad);color:#fff;font-size:.68rem;font-weight:800;border-radius:99px;padding:2px 8px}
 .card s{color:var(--mute)}
@@ -75,6 +90,7 @@ label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 3px}
 </style>
 </head>
 <body>
+<noscript><div style="padding:16px;max-width:600px;margin:auto;font-family:sans-serif"><h1>Ace Bazaar</h1><p>Shop shoes and more online in Nigeria. Please turn on JavaScript to see our items, or order on WhatsApp: 08038918503 / 07030073066.</p></div></noscript>
 <header>
   <div class="logo">Ace <span>Bazaar</span></div>
   <div class="hd"><button class="ib" id="wbtn">♥ Saved</button><button class="ib" id="cbtn">🛒 Cart<i id="cn">0</i></button></div>
@@ -87,7 +103,8 @@ label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 3px}
   <h2 style="margin-top:20px">Shop by department</h2>
   <div class="depts" id="depts"></div>
   <h2 id="shop" style="margin-top:20px">Products</h2>
-  <div class="tools"><input id="sq" type="search" placeholder="Search for anything…"><select id="so"><option value="d">Sort</option><option value="l">Price: low</option><option value="h">Price: high</option></select></div>
+  <div class="tools"><input id="sq" type="search" placeholder="Search for anything…"></div>
+  <div class="tools"><select id="pf" style="flex:1"><option value="a">All prices</option><option value="u">Under ₦15,000</option><option value="m">₦15,000 – ₦25,000</option><option value="o">Above ₦25,000</option></select><select id="so" style="flex:1"><option value="d">Sort</option><option value="l">Price: low</option><option value="h">Price: high</option></select></div>
   <div class="chips" id="chips"></div>
   <div class="grid" id="products"></div>
   <div class="box" style="margin-top:22px;text-align:center"><h3>Can’t find what you need?</h3><p class="sm">Tell us the item you want. We will find it and send you the price.</p><a class="btn wa" href="https://wa.me/2348038918503?text=Hello%20Ace%20Bazaar%2C%20I%20am%20looking%20for%3A%20" target="_blank" rel="noopener">Request an item on WhatsApp</a></div>
@@ -108,6 +125,8 @@ label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 3px}
   <details><summary>Can I return or exchange an item?</summary><p>Yes. If there is a problem or the size doesn’t fit, message us and we’ll help you.</p></details>
   <details><summary>How long does delivery take?</summary><p>It depends on your location. We tell you the time and fee when we confirm your order.</p></details>
 
+  <h2>About Ace Bazaar</h2>
+  <p class="sm">Ace Bazaar is an online store in Nigeria. We sell shoes, sandals, slides, sneakers, clogs and more. Choose your items, send your order on WhatsApp, pay by bank transfer or on delivery, and we deliver to you.</p>
   <h2>Contact us</h2>
   <div class="contact">
     <a href="tel:08038918503"><b>Call / WhatsApp</b>08038918503</a>
@@ -116,7 +135,7 @@ label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 3px}
     <a href="https://www.tiktok.com/@acebazaar" target="_blank" rel="noopener"><b>TikTok</b>Ace Bazaar</a>
   </div>
 </main>
-<footer>© Ace Bazaar · 08038918503 / 07030073066 · Snapchat: Nasir-Ahmad6 · TikTok: Ace Bazaar<br>Thank you for shopping with us 💛<br><a href="#" onclick="adminOpen();return false" style="color:var(--mute)">Owner</a></footer>
+<footer>© Ace Bazaar · 08038918503 / 07030073066 · Snapchat: Nasir-Ahmad6 · TikTok: Ace Bazaar<br>Thank you for shopping with us 💛<br><a href="#" id="inst" class="hide" style="color:var(--gold)">📲 Install the Ace Bazaar app</a><br><a href="#" onclick="adminOpen();return false" style="color:var(--mute)">Owner</a></footer>
 <a class="fab" href="https://wa.me/2348038918503?text=Hello%20Ace%20Bazaar" target="_blank" rel="noopener">💬 Chat with us</a>
 
 <div id="adm" class="adm"><div class="ain">
@@ -177,6 +196,10 @@ function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;r
 function pics(s){return s.imgs&&s.imgs.length?s.imgs:(s.img?[s.img]:[])}
 function ask(i){window.open("https://wa.me/2348038918503?text="+encodeURIComponent("Hello Ace Bazaar, I’m interested in "+SH[i].name+". What is the price?"),"_blank")}
 function payBox(){return '<div class="box" style="margin:10px 0"><b>Pay by transfer</b><br><span class="sm">Bank: OPay</span><br><span class="sm">Account number:</span> <b>8038918503</b> <button class="btn alt" style="padding:4px 10px;font-size:.8rem" onclick="try{navigator.clipboard.writeText(\'8038918503\')}catch(e){}this.textContent=\'Copied ✓\'">Copy</button><br><span class="sm">Account name:</span> <b>Nasir Ahmad Suleiman</b><p class="sm" style="margin:6px 0 0">After you pay, send your receipt on WhatsApp.</p></div>'}
+function pfOk(s){var v=$("pf").value;if(v==="a")return true;var p=s.price?fp(s):0;if(!p)return false;return v==="u"?p<15000:v==="m"?(p>=15000&&p<=25000):p>25000}
+function pv(s){return s.price?fp(s):1e12}
+function pvh(s){return s.price?fp(s):-1}
+function slug(s){return s.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
 function pct(s){return Math.min(90,Math.max(+s.off||0,+SET.off||0))}
 function fp(s){return Math.round(s.price*(100-pct(s))/100)}
 function shop(){
@@ -188,36 +211,41 @@ function shop(){
   [].forEach.call($("chips").children,function(b){b.onclick=function(){cat=b.getAttribute("data-c");shop()}});
   $("ban").innerHTML=(SET.on&&SET.banner)?'<div class="ban">'+esc(SET.banner)+'</div>':"";
   var q=$("sq").value.toLowerCase().trim(),L=[];
-  SH.forEach(function(s,i){if((dept==="All"||s.dept===dept)&&(cat==="All"||s.cat===cat)&&(!onlyW||wish.indexOf(s.name)>-1)&&(s.name+" "+s.cat+" "+s.dept).toLowerCase().indexOf(q)>-1)L.push(i)});
-  var o=$("so").value;if(o==="l")L.sort(function(a,b){return fp(SH[a])-fp(SH[b])});if(o==="h")L.sort(function(a,b){return fp(SH[b])-fp(SH[a])});
+  SH.forEach(function(s,i){if((dept==="All"||s.dept===dept)&&(cat==="All"||s.cat===cat)&&pfOk(s)&&(!onlyW||wish.indexOf(s.name)>-1)&&(s.name+" "+s.cat+" "+s.dept).toLowerCase().indexOf(q)>-1)L.push(i)});
+  var o=$("so").value;if(o==="l")L.sort(function(a,b){return pv(SH[a])-pv(SH[b])});if(o==="h")L.sort(function(a,b){return pvh(SH[b])-pvh(SH[a])});
   $("products").innerHTML=L.map(function(i){var s=SH[i],d=pct(s);
     return '<div class="card"><div class="pic" style="background:'+s.color+'" onclick="prod('+i+')">'+(pics(s)[0]?'<img src="'+pics(s)[0]+'" alt="" loading="lazy">':s.emoji)+'</div>'+(s.tag?'<span class="tg">'+esc(s.tag)+'</span>':'')+(d&&s.price?'<span class="tg2">-'+d+'%</span>':'')+'<button class="heart" onclick="fav('+i+')" aria-label="Save">'+(wish.indexOf(s.name)>-1?"♥":"♡")+'</button><div class="b"><h3>'+esc(s.name)+'</h3><span><span class="price">'+(s.price?naira(fp(s)):'Price coming soon')+'</span>'+(d&&s.price?' <s class="sm">'+naira(s.price)+'</s>':'')+'</span><span class="sm">'+esc(s.cat)+(s.n>0?' · 🔥 '+s.n+' sold':'')+'</span>'+(s.sold?'<button class="btn alt" disabled>Sold out</button>':(s.price?'<button class="btn" onclick="prod('+i+')">'+(sizesOf(s).length?'Choose size':'View item')+'</button>':'<button class="btn alt" disabled>Coming soon</button>'))+'</div></div>'}).join("")||'<p class="sm">No items found. Try another word, or message us on 08038918503 / 07030073066 and we’ll help.</p>';
 }
 function fav(i){var n=SH[i].name,k=wish.indexOf(n);if(k>-1)wish.splice(k,1);else wish.push(n);lw("ace_wish",JSON.stringify(wish));shop()}
 $("wbtn").onclick=function(){onlyW=!onlyW;this.style.borderColor=onlyW?"var(--gold)":"";shop();location.hash="shop"};
-$("sq").oninput=shop;$("so").onchange=shop;
-function open(h){$("sheet").innerHTML=h;$("m").classList.add("open")}
-function closeM(){$("m").classList.remove("open")}
+$("sq").oninput=shop;$("so").onchange=shop;$("pf").onchange=shop;
+function open(h){$("sheet").innerHTML=h;$("sheet").scrollTop=0;$("m").classList.add("open")}
+function closeM(){$("m").classList.remove("open");try{if(/^#item-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 $("m").onclick=function(e){if(e.target===$("m"))closeM()};
-function prod(i){var s=SH[i],d=pct(s),P=pics(s),Z=sizesOf(s);sel={i:i,size:Z.length?null:"-"};
+function prod(i){var s=SH[i],d=pct(s),P=pics(s),Z=sizesOf(s);sel={i:i,size:Z.length?null:"-"};try{history.replaceState(null,"","#item-"+slug(s))}catch(e){}
   var head='<div style="font-size:3rem;text-align:center;background:'+s.color+';border-radius:12px;padding:'+(P.length?'0;overflow:hidden':'14px')+'">'+(P.length?'<div class="gal">'+P.map(function(u){return '<img src="'+u+'" alt="">'}).join("")+'</div>':s.emoji)+'</div>'+(P.length>1?'<p class="sm" style="text-align:center;margin:4px 0 0">Swipe to see all '+P.length+' photos ➜</p>':'');
   var info='<h3 style="margin:10px 0 0">'+esc(s.name)+'</h3><div><span class="price">'+(s.price?naira(fp(s)):'Price coming soon')+'</span>'+(d&&s.price?' <s class="sm">'+naira(s.price)+'</s> <b style="color:var(--bad)">-'+d+'%</b>':'')+'</div><p class="sm">'+esc(s.desc)+(s.n>0?' · 🔥 '+s.n+' sold':'')+'</p>';
+  info+='<button class="btn alt" style="padding:6px 12px;font-size:.85rem;margin-bottom:6px" onclick="shareItem('+i+')">📤 Share this item</button>';
   var tail=s.price?(Z.length?'<label>'+(s.dept==="Shoes"?"Choose your size (EU)":"Choose your size or option")+'</label><div class="sizes">'+Z.map(function(z){return '<button data-z="'+esc(z)+'" onclick="pick(this.getAttribute(\'data-z\'),this)">'+esc(z)+'</button>'}).join("")+'</div>':'')+'<label>Quantity</label><input id="pq" type="number" min="1" value="1"><p id="pe" class="sm" style="color:var(--bad)"></p><div class="row"><button class="btn alt" onclick="closeM()">Close</button><button class="btn" onclick="add()">Add to cart</button></div>':'<p class="sm">The price is coming soon. Please check again later.</p><div class="row" style="margin-top:12px"><button class="btn alt" onclick="closeM()">Close</button></div>';
-  open(head+info+tail)}
+  open(head+info+tail+related(i))}
+function related(i){var s=SH[i],L=[];SH.forEach(function(x,j){if(j!==i&&x.dept===s.dept&&x.cat===s.cat&&L.length<8)L.push(j)});SH.forEach(function(x,j){if(j!==i&&x.dept===s.dept&&L.indexOf(j)<0&&L.length<8)L.push(j)});if(!L.length)return "";return '<h4 style="margin:16px 0 6px">You may also like</h4><div class="rel">'+L.map(function(j){var x=SH[j];return '<button class="relb" onclick="prod('+j+')"><span class="rp" style="background:'+x.color+'">'+(pics(x)[0]?'<img src="'+pics(x)[0]+'" alt="" loading="lazy">':x.emoji)+'</span><span class="rn">'+esc(x.name)+'</span><span class="sm">'+(x.price?naira(fp(x)):"Price soon")+'</span></button>'}).join("")+'</div>'}
+function shareItem(i){var s=SH[i],u=location.origin+location.pathname+"#item-"+slug(s),t=s.name+(s.price?" – "+naira(fp(s)):"")+" on Ace Bazaar";if(navigator.share){navigator.share({title:t,text:t,url:u}).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(t+"\n"+u),"_blank")}}
 function pick(z,b){sel.size=z;[].forEach.call(document.querySelectorAll(".sizes button"),function(x){x.classList.remove("on")});b.classList.add("on")}
 function add(){if(!sel.size){$("pe").textContent="Please choose a size or option.";return}
   var s=SH[sel.i],q=Math.max(1,+$("pq").value||1),f=cart.filter(function(c){return c.n===s.name&&c.size===sel.size})[0];
   if(f){f.qty+=q;f.pr=fp(s)}else cart.push({n:s.name,pr:fp(s),size:sel.size,qty:q});upd();showCart()}
-function upd(){$("cn").textContent=cart.reduce(function(a,c){return a+c.qty},0)}
+function upd(){$("cn").textContent=cart.reduce(function(a,c){return a+c.qty},0);lw("ace_cart",JSON.stringify(cart))}
+function custFill(){try{var c=JSON.parse(ls("ace_cust")||"null");if(c){$("cn1").value=c.n||"";$("cp").value=c.p||"";$("ca").value=c.a||""}}catch(e){}}
 function total(){return cart.reduce(function(a,c){return a+c.pr*c.qty},0)}
 function rm(k){cart.splice(k,1);upd();showCart()}
 $("cbtn").onclick=showCart;
 function showCart(){
   if(!cart.length){open('<h3 style="margin:0">Your cart is empty</h3><p class="sm">Pick something you love and add it here.</p><button class="btn" onclick="closeM()">Browse items</button>');return}
-  open('<h3 style="margin:0 0 6px">Your cart</h3>'+cart.map(function(c,k){return '<div class="li"><span>'+esc(c.n)+(c.size&&c.size!=="-"?' · '+esc(c.size):'')+' × '+c.qty+'<br><b>'+naira(c.pr*c.qty)+'</b></span><button onclick="rm('+k+')">Remove</button></div>'}).join("")+'<div class="li"><b>Total</b><b>'+naira(total())+'</b></div><p class="sm">Delivery fee is confirmed on WhatsApp.</p><label>Your name</label><input id="cn1" autocomplete="name"><label>Phone number</label><input id="cp" type="tel" inputmode="tel" autocomplete="tel"><label>Delivery address</label><textarea id="ca" rows="2"></textarea><label>Payment</label><select id="cm"><option>Bank transfer (OPay)</option><option>Pay on delivery (if available)</option></select>'+payBox()+'<label>Note (optional)</label><input id="cx" placeholder="Colour, landmark, delivery time…"><p id="ce" class="sm" style="color:var(--bad)"></p><div class="row"><button class="btn alt" onclick="closeM()">Keep shopping</button><button class="btn wa" onclick="send()">Send order on WhatsApp</button></div>')}
+  open('<h3 style="margin:0 0 6px">Your cart</h3>'+cart.map(function(c,k){return '<div class="li"><span>'+esc(c.n)+(c.size&&c.size!=="-"?' · '+esc(c.size):'')+' × '+c.qty+'<br><b>'+naira(c.pr*c.qty)+'</b></span><button onclick="rm('+k+')">Remove</button></div>'}).join("")+'<div class="li"><b>Total</b><b>'+naira(total())+'</b></div><p class="sm">Delivery fee is confirmed on WhatsApp.</p><label>Your name</label><input id="cn1" autocomplete="name"><label>Phone number</label><input id="cp" type="tel" inputmode="tel" autocomplete="tel"><label>Delivery address</label><textarea id="ca" rows="2"></textarea><label>Payment</label><select id="cm"><option>Bank transfer (OPay)</option><option>Pay on delivery (if available)</option></select>'+payBox()+'<label>Note (optional)</label><input id="cx" placeholder="Colour, landmark, delivery time…"><p id="ce" class="sm" style="color:var(--bad)"></p><div class="row"><button class="btn alt" onclick="closeM()">Keep shopping</button><button class="btn wa" onclick="send()">Send order on WhatsApp</button></div>');custFill()}
 function send(){
   var n=$("cn1").value.trim(),p=$("cp").value.trim(),a=$("ca").value.trim();
   if(!n||!p||!a){$("ce").textContent="Please fill in your name, phone and address so we can deliver.";return}
+  lw("ace_cust",JSON.stringify({n:n,p:p,a:a}));
   var oid="W"+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
   var items=cart.map(function(c){return c.n+(c.size&&c.size!=="-"?" ("+c.size+")":"")+" x"+c.qty}).join("; ");
   var tot=total(),pay=$("cm").value,note=$("cx").value.trim();
@@ -313,7 +341,14 @@ async function pubShop(){
     ps.textContent="Published ✓ Customers will see it in 1 to 10 minutes.";admRender();
   }catch(c){ps.style.color="var(--bad)";ps.textContent=c===401?"Your key is wrong or old. Use Forgot password to save a new key.":(c===403||c===404)?"Your key cannot change the shop. Check the key settings.":"Could not publish. Check your internet and try again."}
 }
-shop();
+try{cart=JSON.parse(ls("ace_cart")||"[]").map(function(c){var s=SH.filter(function(x){return x.name===c.n})[0];return s&&s.price?{n:c.n,pr:fp(s),size:c.size,qty:Math.max(1,+c.qty||1)}:null}).filter(Boolean)}catch(e){cart=[]}
+upd();
+function ldUpdate(){try{var el=document.getElementById("ld-items");if(!el){el=document.createElement("script");el.type="application/ld+json";el.id="ld-items";document.head.appendChild(el)}el.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Ace Bazaar products","itemListElement":SH.slice(0,100).map(function(s,k){return {"@type":"ListItem","position":k+1,"name":s.name,"url":location.origin+location.pathname+"#item-"+slug(s)}})})}catch(e){}}
+shop();ldUpdate();
+(function(){var m=/^#item-(.+)$/.exec(location.hash||"");if(m){var k=-1;SH.forEach(function(s,j){if(slug(s)===m[1])k=j});if(k>-1)prod(k)}})();
+if(navigator.serviceWorker){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+var deferredInstall=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;$("inst").classList.remove("hide")});
+$("inst").onclick=function(){if(deferredInstall){deferredInstall.prompt();deferredInstall=null;this.classList.add("hide")}return false};
 if(location.hash==="#admin")adminOpen();
 </script>
 </body>
